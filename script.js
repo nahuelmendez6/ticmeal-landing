@@ -171,14 +171,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (navToggle && navLinks) {
-        navToggle.addEventListener('click', toggleMobileMenu);
+        navToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMobileMenu();
+        });
 
         if (navOverlay) {
-            navOverlay.addEventListener('click', closeMobileMenu);
+            navOverlay.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeMobileMenu();
+            });
         }
 
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                closeMobileMenu();
+
+                if (href && href.startsWith('#')) {
+                    const targetId = href.substring(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        setTimeout(() => {
+                            targetEl.scrollIntoView({ behavior: 'smooth' });
+                        }, 60);
+                    }
+                }
+            });
         });
 
         document.addEventListener('keydown', (e) => {

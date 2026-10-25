@@ -234,7 +234,7 @@ button {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-subtle);
-    z-index: 1010;
+    z-index: 1050;
     display: flex;
     align-items: center;
     transition: height var(--transition-fast), box-shadow var(--transition-fast);
@@ -249,6 +249,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
 }
 
 .logo {
@@ -305,7 +306,7 @@ button {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 1060;
+    z-index: 1070;
 }
 
 .hamburger {
@@ -1244,7 +1245,7 @@ button {
 
 .bento-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     margin-top: 48px;
 }
@@ -1257,7 +1258,6 @@ button {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
@@ -1267,23 +1267,18 @@ button {
     border-color: var(--border-medium);
 }
 
-.bento-span-2 {
-    grid-column: span 2;
-}
-
-.bento-span-1 {
-    grid-column: span 1;
-}
-
 .bento-card-content {
-    padding: 28px 24px 20px;
+    padding: 26px 24px 14px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .bento-meta {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .bento-tag {
@@ -1306,24 +1301,26 @@ button {
 }
 
 .bento-card h3 {
-    font-size: 1.22rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     letter-spacing: -0.02em;
 }
 
 .bento-card p {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--text-secondary);
     line-height: 1.55;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .bento-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    margin-top: auto;
+    margin-bottom: 16px;
 }
 
 .bento-tags span {
@@ -1337,14 +1334,22 @@ button {
 }
 
 .bento-card-image {
-    padding: 0 16px 16px;
-    background: var(--bg-surface);
+    padding: 0 20px 20px;
 }
 
 .bento-card-image img {
     width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: top center;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
+    background: #F8FAFC;
+    transition: transform var(--transition-fast);
+}
+
+.bento-card:hover .bento-card-image img {
+    transform: scale(1.015);
 }
 
 /* ==========================================================================
@@ -2017,10 +2022,6 @@ button {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .bento-span-2 {
-        grid-column: span 2;
-    }
-
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 36px;
@@ -2034,35 +2035,68 @@ button {
         position: fixed;
         top: 0;
         right: -100%;
-        width: min(320px, 80vw);
+        width: min(320px, 85vw);
         height: 100vh;
+        height: 100dvh;
         background: #0B1329;
         flex-direction: column;
         justify-content: flex-start;
         align-items: stretch;
-        gap: 18px;
-        padding: 85px 28px 40px;
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
-        z-index: 1050;
+        gap: 8px;
+        padding: 85px 24px 36px;
+        box-shadow: -10px 0 35px rgba(0, 0, 0, 0.7);
+        z-index: 1060;
         transition: right var(--transition-base);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: auto;
     }
 
     .nav-links.open {
         right: 0;
     }
 
-    .nav-links a {
-        color: #E2E8F0;
-        font-size: 1rem;
+    .nav-links li {
+        width: 100%;
+        list-style: none;
     }
 
-    .nav-links a:hover {
+    .nav-links a {
+        color: #F1F5F9;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: var(--radius-md);
+        transition: background-color var(--transition-fast), color var(--transition-fast);
+        -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:active {
+        background: rgba(255, 255, 255, 0.08);
         color: #34D399;
+    }
+
+    .nav-links .nav-cta {
+        margin-top: 10px;
+        text-align: center !important;
+        justify-content: center;
+        width: 100%;
+        display: flex;
+        padding: 13px !important;
     }
 }
 
 /* 2. Portrait Tablets & Large Phones (681px - 899px) */
 @media (max-width: 899px) {
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
     .persona-tabs {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -2097,9 +2131,8 @@ button {
         grid-template-columns: 1fr;
     }
 
-    .bento-span-2,
-    .bento-span-1 {
-        grid-column: span 1;
+    .bento-card-image img {
+        height: 200px;
     }
 
     .persona-tabs {

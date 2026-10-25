@@ -506,8 +506,8 @@
             </div>
 
             <div class="bento-grid">
-                <!-- Bento 1: AI Planner (Large Span 2) -->
-                <div class="bento-card bento-span-2 animate-on-scroll">
+                <!-- Bento 1: AI Planner -->
+                <div class="bento-card animate-on-scroll">
                     <div class="bento-card-content">
                         <div class="bento-meta">
                             <span class="bento-tag">MOD-AI-01</span>
@@ -526,41 +526,71 @@
                     </div>
                 </div>
 
-                <!-- Bento 2: FIFO Lot Inventory (Span 1) -->
-                <div class="bento-card bento-span-1 animate-on-scroll">
+                <!-- Bento 2: Real-Time KDS -->
+                <div class="bento-card animate-on-scroll">
                     <div class="bento-card-content">
                         <div class="bento-meta">
-                            <span class="bento-tag">MOD-INV-02</span>
-                            <span class="bento-spec">Trazabilidad Total</span>
-                        </div>
-                        <h3>Inventario por Lotes &amp; FIFO</h3>
-                        <p>Descuento automatizado de existencias lote a lote con cada ración consumida. Alertas preventivas por fecha de caducidad.</p>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/stock-report.png" alt="Trazabilidad por Lotes e Inventario">
-                    </div>
-                </div>
-
-                <!-- Bento 3: Real-Time KDS (Span 1) -->
-                <div class="bento-card bento-span-1 animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-KDS-03</span>
+                            <span class="bento-tag">MOD-KDS-02</span>
                             <span class="bento-spec">Despacho Ágil</span>
                         </div>
                         <h3>KDS en Tiempo Real</h3>
-                        <p>Sincronización bidireccional por WebSockets entre la comanda del colaborador y el monitor de preparación de cocina.</p>
+                        <p>Sincronización bidireccional por WebSockets entre la comanda del colaborador y el monitor de preparación de cocina. Despacho coordinado en tiempo real sin tickets de papel.</p>
+                        <div class="bento-tags">
+                            <span>WebSockets en Vivo</span>
+                            <span>Cero Papel en Cocina</span>
+                            <span>Sincronización &lt; 1s</span>
+                        </div>
                     </div>
                     <div class="bento-card-image">
                         <img src="assets/kitchen-monitor.png" alt="Despacho en Cocina KDS">
                     </div>
                 </div>
 
-                <!-- Bento 4: Shifts & Capacity (Large Span 2) -->
-                <div class="bento-card bento-span-2 animate-on-scroll">
+                <!-- Bento 3: FIFO Lot Inventory -->
+                <div class="bento-card animate-on-scroll">
                     <div class="bento-card-content">
                         <div class="bento-meta">
-                            <span class="bento-tag">MOD-OPS-04</span>
+                            <span class="bento-tag">MOD-INV-03</span>
+                            <span class="bento-spec">Trazabilidad Total</span>
+                        </div>
+                        <h3>Inventario por Lotes &amp; FIFO</h3>
+                        <p>Descuento automatizado de existencias lote a lote con cada ración consumida. Alertas preventivas por fecha de caducidad.</p>
+                        <div class="bento-tags">
+                            <span>Costeo FIFO Exacto</span>
+                            <span>Trazabilidad por Lote</span>
+                            <span>Alertas de Caducidad</span>
+                        </div>
+                    </div>
+                    <div class="bento-card-image">
+                        <img src="assets/stock-report.png" alt="Trazabilidad por Lotes e Inventario">
+                    </div>
+                </div>
+
+                <!-- Bento 4: Food Waste Audit -->
+                <div class="bento-card animate-on-scroll">
+                    <div class="bento-card-content">
+                        <div class="bento-meta">
+                            <span class="bento-tag">MOD-AUD-04</span>
+                            <span class="bento-spec">Sostenibilidad &amp; Costos</span>
+                        </div>
+                        <h3>Auditoría y Registro de Mermas</h3>
+                        <p>Monitoree las causas de desperdicio por lote exacto con impacto monetario cuantificado para auditorías ambientales y financieras.</p>
+                        <div class="bento-tags">
+                            <span>Registro con Motivo</span>
+                            <span>Impacto Monetario</span>
+                            <span>Auditoría HACCP</span>
+                        </div>
+                    </div>
+                    <div class="bento-card-image">
+                        <img src="assets/stock.png" alt="Auditoría de Mermas y Desperdicio">
+                    </div>
+                </div>
+
+                <!-- Bento 5: Shifts & Capacity -->
+                <div class="bento-card animate-on-scroll">
+                    <div class="bento-card-content">
+                        <div class="bento-meta">
+                            <span class="bento-tag">MOD-OPS-05</span>
                             <span class="bento-spec">Operación Continua</span>
                         </div>
                         <h3>Planificación Multi-Turno &amp; Aforos Dinámicos</h3>
@@ -576,23 +606,8 @@
                     </div>
                 </div>
 
-                <!-- Bento 5: Food Waste Audit (Span 1) -->
-                <div class="bento-card bento-span-1 animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-AUD-05</span>
-                            <span class="bento-spec">Sostenibilidad &amp; Costos</span>
-                        </div>
-                        <h3>Auditoría y Registro de Mermas</h3>
-                        <p>Monitoree las causas de desperdicio por lote exacto con impacto monetario cuantificado para auditorías ambientales y financieras.</p>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/stock.png" alt="Auditoría de Mermas y Desperdicio">
-                    </div>
-                </div>
-
-                <!-- Bento 6: Allergen & Medical Safeguard (Span 1) -->
-                <div class="bento-card bento-span-1 animate-on-scroll">
+                <!-- Bento 6: Allergen & Medical Safeguard -->
+                <div class="bento-card animate-on-scroll">
                     <div class="bento-card-content">
                         <div class="bento-meta">
                             <span class="bento-tag">MOD-MED-06</span>
@@ -600,6 +615,11 @@
                         </div>
                         <h3>Matriz de Alérgenos</h3>
                         <p>Protección contra contaminaciones cruzadas y selección no autorizada de platos incompatibles con la salud del comensal.</p>
+                        <div class="bento-tags">
+                            <span>Censo Dietario</span>
+                            <span>Bloqueo Preventivo</span>
+                            <span>Inocuidad Alimentaria</span>
+                        </div>
                     </div>
                     <div class="bento-card-image">
                         <img src="assets/menu-options.png" alt="Opciones de Menú y Control Dietario">
