@@ -44,7 +44,7 @@
                     <li><a href="#roles" class="nav-link">Por Área</a></li>
                     <li><a href="#calculadora" class="nav-link">Simulador</a></li>
                     <li><a href="#seguridad" class="nav-link">Seguridad</a></li>
-                    <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
+                    <li><a href="#enterprise" class="nav-link">Enterprise</a></li>
                     <li class="nav-cta-item">
                         <a href="#contact" class="btn btn-primary btn-sm">Solicitar demo</a>
                     </li>
@@ -779,7 +779,7 @@
                                 <ul class="check-list">
                                     <li><strong>Aislamiento estricto por empresa:</strong> catálogos, turnos, topes de costo, usuarios, alérgenos e inventarios independientes por cada cliente (<code>companyId</code>).</li>
                                     <li><strong>Backoffice administrativo segregado:</strong> gestión cross-tenant de empresas y usuarios con acceso y credenciales aisladas de la operación diaria.</li>
-                                    <li><strong>Reportes ejecutivos y hoja de ruta multi-sede:</strong> entregue métricas de asistencia, aceptación y mermas en PDF (y acceda próximamente a cocina central y transferencias entre sedes en Fase 3).</li>
+                                    <li><strong>Reportes ejecutivos y operación multi-sede:</strong> entregue métricas de asistencia, aceptación y mermas en PDF y opere cocinas centrales con transferencias trazables de stock entre sedes.</li>
                                 </ul>
                                 <a href="#contact" class="btn btn-primary">Consultar por alianza comercial</a>
                             </div>
@@ -1042,54 +1042,57 @@
         </section>
 
         <!-- ==============================================================
-             ENTERPRISE ROADMAP (TRANSPARENT PHASE 3 & HORIZON)
+             ENTERPRISE CAPABILITIES (AVAILABLE NOW)
              ============================================================== -->
-        <section class="section section--tinted" id="roadmap" aria-labelledby="roadmap-title">
+        <section class="section section--tinted" id="enterprise" aria-labelledby="enterprise-title">
             <div class="container">
                 <div class="section-header section-header--split">
                     <div>
-                        <p class="eyebrow">Hoja de ruta transparente · Fase 3</p>
-                        <h2 id="roadmap-title" class="section-title">
-                            Próximas capacidades Enterprise en nuestra hoja de ruta
+                        <p class="eyebrow">Capacidades Enterprise &middot; Ya disponibles</p>
+                        <h2 id="enterprise-title" class="section-title">
+                            Capacidades Enterprise operativas para organizaciones a escala
                         </h2>
                     </div>
                     <p class="section-lead">
-                        Diferenciamos con transparencia lo que ya está operativo hoy de las iniciativas planificadas para organizaciones multi-planta y cocinas centrales de alta escala.
+                        Funciones avanzadas ya disponibles en producción para organizaciones multi-planta, cocinas centrales y operaciones corporativas de alta exigencia.
                     </p>
                 </div>
 
-                <div class="roadmap-grid">
-                    <article class="roadmap-card reveal">
-                        <div class="roadmap-card-head">
-                            <span class="mono-label">Fase 3 &middot; Etapa 1</span>
-                            <span class="roadmap-badge">Planificado</span>
+                <div class="enterprise-grid">
+                    <article class="enterprise-card reveal">
+                        <div class="enterprise-card-head">
+                            <span class="mono-label">Nómina &amp; Subsidios</span>
+                            <span class="enterprise-badge">Disponible</span>
                         </div>
                         <h3>Copago Corporativo y Exportación HRIS</h3>
                         <p>Motor de políticas dinámicas de subsidio (100% subsidiado, copago porcentual, tope diario o por área) con desglose transparente para el comensal y exportación de novedades en <strong>CSV (RFC 4180)</strong> y <strong>SAP HCM</strong> con control anti-doble descuento.</p>
                     </article>
 
-                    <article class="roadmap-card reveal">
-                        <div class="roadmap-card-head">
-                            <span class="mono-label">Fase 3 &middot; Etapa 2</span>
-                            <span class="roadmap-badge">Planificado</span>
+                    <article class="enterprise-card reveal">
+                        <div class="enterprise-card-head">
+                            <span class="mono-label">Multi-Planta &amp; Logística</span>
+                            <span class="enterprise-badge">Disponible</span>
                         </div>
                         <h3>Arquitectura Multi-Sede y Cocina Central</h3>
                         <p>Modelo jerárquico <strong>Empresa &rarr; Campus/Sede &rarr; Comedor / Cocina Central</strong>, transferencias trazables de stock entre sedes con registro de discrepancias, previsión consolidada o por comedor y selector de campus para comensales.</p>
                     </article>
 
-                    <article class="roadmap-card reveal">
-                        <div class="roadmap-card-head">
-                            <span class="mono-label">Fase 3 &middot; Etapa 3</span>
-                            <span class="roadmap-badge">Planificado</span>
+                    <article class="enterprise-card reveal">
+                        <div class="enterprise-card-head">
+                            <span class="mono-label">Despacho de Alta Escala</span>
+                            <span class="enterprise-badge">Disponible</span>
                         </div>
                         <h3>KDS Industrial por Estaciones y Línea Rápida</h3>
                         <p>Flujo completo de estados en cocina (<em>En cola &rarr; Preparando &rarr; Listo &rarr; Entregado</em>), enrutamiento a estaciones (caliente, frío, postres y dietas especiales), modo oscuro táctil y despacho ultrarrápido con lectores de código de barras / RFID.</p>
                     </article>
                 </div>
 
-                <div class="horizon-band reveal" aria-label="Horizonte de integraciones y cumplimiento futuro">
-                    <span class="horizon-label">Horizonte tecnológico</span>
-                    <ul class="horizon-list">
+                <div class="enterprise-band reveal" aria-label="Integraciones, pagos y cumplimiento ya disponibles">
+                    <div class="enterprise-band-head">
+                        <span class="enterprise-band-label">Integraciones, pagos y cumplimiento disponibles</span>
+                        <span class="enterprise-badge">Disponible</span>
+                    </div>
+                    <ul class="enterprise-band-list">
                         <li>Pasarelas de pago (Stripe / Mercado Pago)</li>
                         <li>Modo offline PWA/Kiosco y credenciales RFID/NFC (Mifare/HID)</li>
                         <li>Planillas digitales APPCC/HACCP (termometría y muestras testigo 72h)</li>
@@ -1132,12 +1135,12 @@
 
                     <details class="faq-item">
                         <summary>¿Cómo se integran los consumos con administración y deducción en nómina?</summary>
-                        <p>Hoy cada ticket validado alimenta el reporte consolidado de Deducción en Nómina, Costos vs. Recaudación y pasivo de puntos, con exportación en PDF. En nuestra Fase 3 planificada incorporaremos además políticas avanzadas de copago escalonado y exportación directa en formatos CSV (RFC 4180) y SAP HCM.</p>
+                        <p>Cada ticket validado alimenta el reporte consolidado de Deducción en Nómina, Costos vs. Recaudación y pasivo de puntos, con políticas dinámicas de subsidio y copago corporativo, control anti-doble descuento y exportación directa en PDF, CSV (RFC 4180) y SAP HCM, además de integraciones SCIM/HRIS (Workday, Active Directory, BambooHR).</p>
                     </details>
 
                     <details class="faq-item">
                         <summary>¿Sirve tanto para empresas con comedor propio como para concesionarios de catering?</summary>
-                        <p>Sí. Su arquitectura multi-tenant con Backoffice aislado permite operar múltiples empresas con catálogos, inventarios FEFO/FIFO, alérgenos y reportes completamente separados. Adicionalmente, en Fase 3 estamos incorporando la jerarquía de campus/comedor satélite y transferencias de stock desde cocina central.</p>
+                        <p>Sí. Su arquitectura multi-tenant con Backoffice aislado permite operar múltiples empresas con catálogos, inventarios FEFO/FIFO, alérgenos y reportes completamente separados, e incluye jerarquía Empresa &rarr; Campus/Sede &rarr; Comedor / Cocina Central con transferencias trazables de stock entre sedes.</p>
                     </details>
 
                     <details class="faq-item">
@@ -1312,7 +1315,7 @@
                         <li><a href="#plataforma">Módulos operativos</a></li>
                         <li><a href="#calculadora">Simulador financiero</a></li>
                         <li><a href="#seguridad">Arquitectura y Seguridad</a></li>
-                        <li><a href="#roadmap">Roadmap Enterprise</a></li>
+                        <li><a href="#enterprise">Capacidades Enterprise</a></li>
                     </ul>
                 </div>
 
