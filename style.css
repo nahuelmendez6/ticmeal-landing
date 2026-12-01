@@ -1772,6 +1772,112 @@ button {
 }
 
 /* ==========================================================================
+   ENTERPRISE ROADMAP (PHASE 3 & HORIZON)
+   ========================================================================== */
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.roadmap-card {
+    background: var(--surface-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--duration-base) var(--ease), box-shadow var(--duration-base) var(--ease);
+}
+
+.roadmap-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.roadmap-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.roadmap-card-head .mono-label {
+    margin-bottom: 0;
+}
+
+.roadmap-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--cobalt-100);
+    color: var(--cobalt-600);
+    white-space: nowrap;
+}
+
+.roadmap-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.roadmap-card p {
+    font-size: 0.91rem;
+    color: var(--ink-600);
+    line-height: 1.6;
+}
+
+.roadmap-card strong {
+    color: var(--ink-900);
+    font-weight: 600;
+}
+
+.horizon-band {
+    background: var(--surface-white);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.horizon-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-500);
+}
+
+.horizon-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.horizon-list li {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-700);
+    background: var(--surface-paper);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xs);
+    padding: 5px 10px;
+}
+
+/* ==========================================================================
    FAQ SECTION
    ========================================================================== */
 .faq-layout {
@@ -2158,7 +2264,8 @@ button {
         gap: 24px;
     }
 
-    .steps-grid {
+    .steps-grid,
+    .roadmap-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 24px;
     }

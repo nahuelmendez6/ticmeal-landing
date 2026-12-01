@@ -44,6 +44,7 @@
                     <li><a href="#roles" class="nav-link">Por Área</a></li>
                     <li><a href="#calculadora" class="nav-link">Simulador</a></li>
                     <li><a href="#seguridad" class="nav-link">Seguridad</a></li>
+                    <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
                     <li class="nav-cta-item">
                         <a href="#contact" class="btn btn-primary btn-sm">Solicitar demo</a>
                     </li>
@@ -76,7 +77,7 @@
                         Control operativo y financiero de punta a punta para su comedor corporativo.
                     </h1>
                     <p class="hero-subtitle">
-                        Centralice la planificación de menús con IA sobre el censo dietario, controle el costo por ración con inventario FIFO por lote y agilice los cambios de turno con validación digital y despacho en tiempo real.
+                        Centralice la planificación de menús con IA sobre el censo dietario, automatice la producción y el inventario FEFO/FIFO por lote, y agilice los cambios de turno con reservas, lista de espera, kiosco y despacho en tiempo real.
                     </p>
 
                     <div class="hero-actions">
@@ -94,15 +95,15 @@
                     <dl class="hero-facts" aria-label="Fundamentos técnicos de la plataforma">
                         <div class="fact-item">
                             <dt>Arquitectura Multi-Tenant</dt>
-                            <dd>Aislamiento por empresa y sede</dd>
+                            <dd>Aislamiento por empresa y roles RBAC</dd>
                         </div>
                         <div class="fact-item">
-                            <dt>Despacho en vivo &amp; QR</dt>
-                            <dd>Sin hardware propietario</dd>
+                            <dt>Producción &amp; FEFO/FIFO</dt>
+                            <dd>Explosión de recetas y control por lote</dd>
                         </div>
                         <div class="fact-item">
-                            <dt>Costeo FIFO &amp; Nómina</dt>
-                            <dd>Trazabilidad y reportes PDF</dd>
+                            <dt>Despacho en Vivo &amp; Kiosco</dt>
+                            <dd>WebSockets, QR/PIN y reportes BI</dd>
                         </div>
                     </dl>
                 </div>
@@ -328,33 +329,33 @@
                 <article class="ai-spotlight reveal" id="copiloto-ia" aria-labelledby="ai-title">
                     <div class="ai-spotlight-copy">
                         <div class="tech-badge-row">
-                            <span class="mono-pill">Copiloto de Planificación</span>
-                            <span class="mono-pill mono-pill--accent">Impulsado por Google Gemini</span>
+                            <span class="mono-pill">IA Gastronómica</span>
+                            <span class="mono-pill mono-pill--accent">Google Gemini 2.5 Flash</span>
                         </div>
                         <h3 id="ai-title" class="spotlight-title">
-                            Planificación de menús guiada por censo dietario y tope presupuestario
+                            Ingeniería de insumos, recetas y menús multi-turno asistida por IA
                         </h3>
                         <p class="spotlight-lead">
-                            Reduzca la carga manual de armar grillas multi-turno. El planificador asiste al equipo gastronómico respetando sus recetas, presupuesto objetivo y restricciones médicas registradas.
+                            Acelere la carga técnica de su operación y la planificación semanal respetando su catálogo real, presupuesto objetivo y el censo dietario de los comensales.
                         </p>
 
                         <ul class="feature-list">
                             <li>
-                                <strong>Grounding estricto sobre su catálogo</strong>
-                                <span>Utiliza únicamente los platos e insumos definidos en su operación, evitando propuestas irreales o sin disponibilidad.</span>
+                                <strong>Autocompletado técnico de insumos</strong>
+                                <span>Infiere porcentajes de merma, rendimientos, tabla nutricional y alérgenos a partir de cada materia prima cargada.</span>
                             </li>
                             <li>
-                                <strong>Cobertura algorítmica del censo dietario</strong>
-                                <span>Cruza automáticamente celiaquía, diabetes, alergias y preferencias registradas, proponiendo alternativas si detecta brechas.</span>
+                                <strong>Desglose inteligente de recetas sin duplicados</strong>
+                                <span>Vincula ingredientes y sub-recetas directamente con insumos ya existentes en su inventario y calcula el costo teórico FEFO/FIFO.</span>
                             </li>
                             <li>
-                                <strong>Tope de costo objetivo y directivas del chef</strong>
-                                <span>Permite fijar un costo máximo por ración y reglas culinarias específicas (rotación de proteínas, cocciones, frecuencia).</span>
+                                <strong>Planificación multi-turno con grounding estricto</strong>
+                                <span>Utiliza únicamente platos y stock reales de su catálogo, cumpliendo tope de costo por ración, directivas del chef y cobertura del censo dietario.</span>
                             </li>
                         </ul>
 
                         <div class="spotlight-actions">
-                            <a href="#contact" class="btn btn-primary">Ver planificador IA en vivo</a>
+                            <a href="#contact" class="btn btn-primary">Ver IA gastronómica en vivo</a>
                         </div>
                     </div>
 
@@ -371,47 +372,115 @@
                     </div>
                 </article>
 
-                <!-- 4 Modular Capabilities Grid -->
+                <!-- 6 Modular Capabilities Grid (Covers 1.1 to 1.5 completely) -->
                 <div class="module-grid">
-                    <!-- Module 1: Cost Intelligence & Payroll -->
+                    <!-- Module 1: Production, Mise-en-place & JIT Purchasing -->
                     <article class="module-card reveal">
                         <div class="module-body">
-                            <span class="mono-label">Finanzas &amp; Analítica BI</span>
-                            <h3 class="module-title">Matriz de menús, varianza AvT y deducción en nómina</h3>
+                            <span class="mono-label">Producción Industrial &amp; Compras JIT</span>
+                            <h3 class="module-title">Explosión de recetas, Picking Lists y Batch Prep</h3>
                             <p class="module-desc">
-                                Evalúe qué platos combinan bajo costo y alta aceptación, detecte desviaciones entre consumo teórico y real, y exporte cierres en PDF listos para administración y RRHH.
+                                Planificación diaria automática (CRON 02:00 AM) que explota las reservas en ingredientes crudos y sub-recetas en proceso (WIP / stock en frío), genera Picking Lists, órdenes por lote (Batch Prep) y dispara sugerencias de compra JIT ante faltantes.
                             </p>
                             <ul class="module-tags">
-                                <li>Costo vs. Aceptación</li>
-                                <li>Varianza Real vs. Teórica</li>
-                                <li>Deducción en Nómina</li>
-                                <li>Exportación PDF</li>
+                                <li>Plan diario automático</li>
+                                <li>Sub-recetas WIP</li>
+                                <li>Picking Lists &amp; Batch Prep</li>
+                                <li>Compras JIT y proveedores</li>
                             </ul>
                         </div>
-                        <div class="module-visual">
-                            <img
-                                src="assets/costos.png"
-                                alt="Panel de Reportes e Inteligencia de TicMeal con indicadores de presupuesto, costo promedio y matriz de aceptación"
-                                class="module-screenshot"
-                                loading="lazy"
-                                decoding="async"
-                            >
+                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de plan de producción, picking list y compras JIT">
+                            <div class="ui-schematic">
+                                <div class="schematic-head">
+                                    <span>Plan de Producción Diario &middot; Mise-en-place</span>
+                                    <span class="schematic-status">CRON 02:00 AM</span>
+                                </div>
+                                <div class="schematic-table" role="presentation">
+                                    <div class="schematic-row schematic-row--head">
+                                        <span>Explosión / Preparación</span>
+                                        <span>Demanda</span>
+                                        <span>Acción</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Salsa base tomate</strong> <em>WIP frío</em></span>
+                                        <span class="mono-text">18.5 kg</span>
+                                        <span class="status-pill status-pill--ok">Batch Prep</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Picking List Almuerzo</strong> <em>14 ítems</em></span>
+                                        <span class="mono-text">380 rac.</span>
+                                        <span class="status-pill status-pill--neutral">Sincronizado</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Suprema de pollo</strong> <em>Faltante</em></span>
+                                        <span class="mono-text">-12.0 kg</span>
+                                        <span class="status-pill status-pill--warn">Sugerencia JIT</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- Module 2: Real-Time Dispatch -->
+                    <!-- Module 2: FEFO/FIFO Inventory, Audits & Waste -->
                     <article class="module-card reveal">
                         <div class="module-body">
-                            <span class="mono-label">Servicio en Vivo &amp; KDS</span>
-                            <h3 class="module-title">Despacho sincronizado y validación sin papel</h3>
+                            <span class="mono-label">Stock por Lotes &amp; Auditoría</span>
+                            <h3 class="module-title">Inventario FEFO/FIFO, auditorías y desperdicios</h3>
                             <p class="module-desc">
-                                Las reservas de cada turno aparecen en tiempo real en la pantalla de cocina. El personal valida cada entrega con un clic o escaneo QR, eliminando comandas físicas y demoras.
+                                Recepción de compras con alta automática de lotes de insumos y platos elaborados. Deducción estricta FEFO/FIFO por vencimiento con control transaccional en horas pico, auditorías físico vs. teórico con ajuste automático y registro de mermas por lote.
                             </p>
                             <ul class="module-tags">
-                                <li>Cola en tiempo real</li>
-                                <li>Validación QR / Código</li>
-                                <li>Filtro por turno</li>
-                                <li>Trazabilidad por comensal</li>
+                                <li>FEFO/FIFO transaccional</li>
+                                <li>Auditoría físico vs. teórico</li>
+                                <li>Registro inmutable de stock</li>
+                                <li>Mermas por lote</li>
+                            </ul>
+                        </div>
+                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de control de lotes FEFO/FIFO y auditoría de stock">
+                            <div class="ui-schematic">
+                                <div class="schematic-head">
+                                    <span>Inventario por Lotes &amp; Auditoría FEFO/FIFO</span>
+                                    <span class="schematic-status">Bloqueo anti-concurrencia</span>
+                                </div>
+                                <div class="schematic-table" role="presentation">
+                                    <div class="schematic-row schematic-row--head">
+                                        <span>Insumo / Lote</span>
+                                        <span>Vencimiento</span>
+                                        <span>Estado</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Pechuga de pollo</strong> <em>#L-2409</em></span>
+                                        <span class="mono-text">En 2 días</span>
+                                        <span class="status-pill status-pill--warn">Prioridad FEFO</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Auditoría cámara fría</strong> <em>Fís. vs Teó.</em></span>
+                                        <span class="mono-text">Ajuste OK</span>
+                                        <span class="status-pill status-pill--ok">Conciliado</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Merma registrada</strong> <em>Cocción #L-2409</em></span>
+                                        <span class="mono-text">-1.8 kg</span>
+                                        <span class="status-pill status-pill--neutral">Descontado</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Module 3: Real-Time Dispatch, Kiosk & Waitlist -->
+                    <article class="module-card reveal">
+                        <div class="module-body">
+                            <span class="mono-label">Servicio en Vivo, Reservas &amp; Kiosco</span>
+                            <h3 class="module-title">Monitor WebSocket, kiosco, cupos y lista de espera</h3>
+                            <p class="module-desc">
+                                Control transaccional de cupos por franja horaria con lista de espera automática por prioridad: al cancelar una reserva, el sistema reembolsa puntos, promueve al siguiente comensal y resincroniza el picking list. Incluye kiosco en comedor (QR/PIN), emisión manual en cocina y descuento inmediato de stock al validar.
+                            </p>
+                            <ul class="module-tags">
+                                <li>WebSockets en vivo</li>
+                                <li>Lista de espera automática</li>
+                                <li>Kiosco QR / PIN seguro</li>
+                                <li>Descuento al validar</li>
                             </ul>
                         </div>
                         <div class="module-visual">
@@ -425,89 +494,68 @@
                         </div>
                     </article>
 
-                    <!-- Module 3: FIFO Inventory & Waste Audit (Crisp Architectural UI Preview) -->
+                    <!-- Module 4: BI Reports, Costing & Payroll -->
                     <article class="module-card reveal">
                         <div class="module-body">
-                            <span class="mono-label">Stock, Compras &amp; Mermas</span>
-                            <h3 class="module-title">Inventario FIFO por lote y auditoría de desperdicios</h3>
+                            <span class="mono-label">BI Ejecutivo &amp; Finanzas</span>
+                            <h3 class="module-title">Ingeniería de menús, varianza AvT y nómina</h3>
                             <p class="module-desc">
-                                Cada ingreso de proveedor registra lote, costo unitario y vencimiento. Al validar tickets, el sistema descuenta stock bajo criterio FIFO y cuantifica mermas con causa auditable.
+                                Suite completa con KPIs adaptativos, Matriz Costo vs. Aceptación (Champions, Budget Busters, Hidden Gems, Critical Risks), Varianza Real vs. Teórica (AvT), asistencia real vs. reservas, vencimientos, valorización de stock, margen de contribución, pasivo de puntos y deducción en nómina consolidada.
                             </p>
                             <ul class="module-tags">
-                                <li>Costeo FIFO por lote</li>
-                                <li>Alertas de vencimiento</li>
-                                <li>Compras y proveedores</li>
-                                <li>Registro de mermas</li>
+                                <li>Matriz Costo vs. Aceptación</li>
+                                <li>Varianza AvT &amp; Mermas</li>
+                                <li>Asistencia y margen</li>
+                                <li>Deducción en Nómina PDF</li>
                             </ul>
                         </div>
-                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de control de lotes FIFO y auditoría de mermas">
-                            <div class="ui-schematic">
-                                <div class="schematic-head">
-                                    <span>Auditoría de Stock &amp; Lotes FIFO</span>
-                                    <span class="schematic-status">Criterio: Primero en vencer</span>
-                                </div>
-                                <div class="schematic-table" role="presentation">
-                                    <div class="schematic-row schematic-row--head">
-                                        <span>Insumo / Lote</span>
-                                        <span>Vencimiento</span>
-                                        <span>Estado</span>
-                                    </div>
-                                    <div class="schematic-row">
-                                        <span><strong>Pechuga de pollo</strong> <em>#L-2409</em></span>
-                                        <span class="mono-text">En 2 días</span>
-                                        <span class="status-pill status-pill--warn">Prioridad FIFO</span>
-                                    </div>
-                                    <div class="schematic-row">
-                                        <span><strong>Aceite girasol 5L</strong> <em>#L-2381</em></span>
-                                        <span class="mono-text">45 días</span>
-                                        <span class="status-pill status-pill--ok">En stock</span>
-                                    </div>
-                                    <div class="schematic-row">
-                                        <span><strong>Merma registrada</strong> <em>Cocción</em></span>
-                                        <span class="mono-text">-1.8 kg</span>
-                                        <span class="status-pill status-pill--neutral">Auditado</span>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="module-visual">
+                            <img
+                                src="assets/costos.png"
+                                alt="Panel de Reportes e Inteligencia de TicMeal con indicadores de presupuesto, costo promedio y matriz de aceptación"
+                                class="module-screenshot"
+                                loading="lazy"
+                                decoding="async"
+                            >
                         </div>
                     </article>
 
-                    <!-- Module 4: Multi-Shift 24/7 & Dietary Census (Crisp Architectural UI Preview) -->
+                    <!-- Module 5: Diner Wallet, Subscriptions & Allergen Shield -->
                     <article class="module-card reveal">
                         <div class="module-body">
-                            <span class="mono-label">Operación 24/7 &amp; Inocuidad</span>
-                            <h3 class="module-title">Turnos rotativos y blindaje del censo dietario</h3>
+                            <span class="mono-label">Experiencia del Comensal &amp; Inocuidad</span>
+                            <h3 class="module-title">Billetera de puntos, suscripciones y bloqueo de alérgenos</h3>
                             <p class="module-desc">
-                                Configure ventanas horarias para plantas de operación continua y vincule cada comensal con sus patologías o restricciones alimentarias para proteger cada servicio.
+                                Portal del comensal con menús activos por horario, planes de suscripción y billetera con libro mayor de puntos (consumos, recargas y reembolsos). Validación recursiva sobre platos, ingredientes y sub-recetas: los alérgenos bloquean estrictamente la reserva y las preferencias dietarias requieren confirmación explícita.
                             </p>
                             <ul class="module-tags">
-                                <li>Turnos rotativos 24/7</li>
-                                <li>Control de ventanas</li>
-                                <li>Censo de alérgenos</li>
-                                <li>Multi-sede</li>
+                                <li>Billetera y suscripciones</li>
+                                <li>Ledger de puntos</li>
+                                <li>Bloqueo recursivo alérgenos</li>
+                                <li>Menú activo por horario</li>
                             </ul>
                         </div>
-                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de gestión de turnos y cobertura dietaria">
+                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de turnos activos, billetera de puntos y bloqueo dietario">
                             <div class="ui-schematic">
                                 <div class="schematic-head">
-                                    <span>Turnos Activos &amp; Cobertura Dietaria</span>
-                                    <span class="schematic-status">Operación Continua</span>
+                                    <span>Turnos Activos, Billetera &amp; Blindaje Dietario</span>
+                                    <span class="schematic-status">Validación recursiva</span>
                                 </div>
                                 <div class="schematic-shifts" role="presentation">
                                     <div class="shift-line">
-                                        <span class="shift-name">Desayuno</span>
-                                        <span class="mono-text">06:30 – 09:00</span>
-                                        <span class="status-pill status-pill--ok">Activo</span>
-                                    </div>
-                                    <div class="shift-line">
-                                        <span class="shift-name">Almuerzo</span>
+                                        <span class="shift-name">Almuerzo &middot; Cupos &amp; Espera</span>
                                         <span class="mono-text">11:30 – 15:00</span>
                                         <span class="status-pill status-pill--ok">Activo</span>
                                     </div>
                                     <div class="shift-line">
-                                        <span class="shift-name">Cena / Turno Noche</span>
-                                        <span class="mono-text">20:30 – 02:00</span>
-                                        <span class="status-pill status-pill--ok">Activo</span>
+                                        <span class="shift-name">Billetera &middot; Ledger de puntos</span>
+                                        <span class="mono-text">Recarga / Reembolso</span>
+                                        <span class="status-pill status-pill--neutral">Trazable</span>
+                                    </div>
+                                    <div class="shift-line">
+                                        <span class="shift-name">Cruce de alérgenos y sub-recetas</span>
+                                        <span class="mono-text">Censo médico</span>
+                                        <span class="status-pill status-pill--warn">Bloqueo estricto</span>
                                     </div>
                                 </div>
                                 <div class="schematic-census" role="presentation">
@@ -516,6 +564,53 @@
                                     <span class="census-chip">Hiposódico</span>
                                     <span class="census-chip">Diabético</span>
                                     <span class="census-chip">Vegetariano</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Module 6: Onboarding, Backoffice & Live Alerts -->
+                    <article class="module-card reveal">
+                        <div class="module-body">
+                            <span class="mono-label">Gobierno, Onboarding &amp; Alertas</span>
+                            <h3 class="module-title">Backoffice multi-tenant, invitaciones y alertas en vivo</h3>
+                            <p class="module-desc">
+                                Registro de empresas con verificación de código vía email, alta de colaboradores por invitación con completado de perfil y acceso inicial simplificado. Backoffice aislado para gestión cross-tenant y centro de notificaciones en tiempo real vía WebSockets para alertas de stock bajo y vencimientos.
+                            </p>
+                            <ul class="module-tags">
+                                <li>Verificación email &amp; invitaciones</li>
+                                <li>4 roles diferenciados</li>
+                                <li>Backoffice aislado</li>
+                                <li>Alertas WebSocket</li>
+                            </ul>
+                        </div>
+                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de roles, onboarding y notificaciones en tiempo real">
+                            <div class="ui-schematic">
+                                <div class="schematic-head">
+                                    <span>Gobierno Multi-Tenant &amp; Centro de Alertas</span>
+                                    <span class="schematic-status">Tiempo real</span>
+                                </div>
+                                <div class="schematic-table" role="presentation">
+                                    <div class="schematic-row schematic-row--head">
+                                        <span>Evento / Perfil</span>
+                                        <span>Canal</span>
+                                        <span>Estado</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Alerta stock bajo</strong> <em>Aceite 5L</em></span>
+                                        <span class="mono-text">WebSocket</span>
+                                        <span class="status-pill status-pill--warn">Notificado</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Lote próximo a vencer</strong> <em>48 hs</em></span>
+                                        <span class="mono-text">Centro alertas</span>
+                                        <span class="status-pill status-pill--warn">Prioridad</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Invitación colaborador</strong> <em>DNI inicial</em></span>
+                                        <span class="mono-text">Email código</span>
+                                        <span class="status-pill status-pill--ok">Verificado</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -584,14 +679,14 @@
                         <div class="role-panel-grid">
                             <div class="role-copy">
                                 <span class="mono-label">Dirección Financiera &amp; Compras</span>
-                                <h3>Previsibilidad presupuestaria, costeo FIFO y cierres auditables.</h3>
+                                <h3>Previsibilidad presupuestaria, costeo FEFO/FIFO y cierres auditables.</h3>
                                 <p>
-                                    Sustituya las estimaciones de fin de mes por visibilidad continua del costo real por ración, desvíos de inventario y conciliación automática de consumos.
+                                    Sustituya las estimaciones de fin de mes por visibilidad continua del costo real por ración, auditorías de stock, compras JIT y conciliación automática de consumos.
                                 </p>
                                 <ul class="check-list">
-                                    <li><strong>Varianza Real vs. Teórica (AvT):</strong> identifique desvíos entre el consumo esperado por receta y la salida real de stock.</li>
-                                    <li><strong>Auditoría de mermas valorizadas:</strong> registre desperdicios por lote y causa para accionar sobre las pérdidas evitables.</li>
-                                    <li><strong>Conciliación para nómina y facturación:</strong> respalde cada ración servida con tickets validados y reportes exportables en PDF.</li>
+                                    <li><strong>Varianza Real vs. Teórica (AvT) y mermas valorizadas:</strong> detecte desvíos entre el consumo por receta y la salida real de lotes con atribución por causa.</li>
+                                    <li><strong>Valorización de inventario, compras JIT y pasivo de puntos:</strong> controle stock valorizado, órdenes de compra, recaudación de suscripciones y pasivo de billeteras.</li>
+                                    <li><strong>Conciliación de nómina y margen de contribución:</strong> respalde cada ración con tickets validados, asistencia real y exportación consolidada en PDF.</li>
                                 </ul>
                                 <a href="#calculadora" class="btn btn-primary">Estimar impacto en presupuesto</a>
                             </div>
@@ -614,14 +709,14 @@
                         <div class="role-panel-grid">
                             <div class="role-copy">
                                 <span class="mono-label">Jefatura de Cocina &amp; Operaciones</span>
-                                <h3>Producción planificada y despacho fluido en horarios pico.</h3>
+                                <h3>Producción industrial automatizada y despacho en vivo sin papel.</h3>
                                 <p>
-                                    Conozca con anticipación cuántas raciones y de qué opción debe producir en cada turno, y coordine la línea de despacho desde una consola digital en vivo.
+                                    Conozca con precisión qué ingredientes y sub-recetas preparar cada mañana y coordine la entrega en horario pico con validación instantánea y alertas de inventario.
                                 </p>
                                 <ul class="check-list">
-                                    <li><strong>Plan de producción exacto:</strong> consolide reservas previas para preparar cantidades precisas y evitar quiebres en el servicio.</li>
-                                    <li><strong>Validación digital en línea:</strong> elimine tickets impresos y agilice la entrega verificando el código o QR en pantalla.</li>
-                                    <li><strong>Recetas y compras centralizadas:</strong> estandarice ingredientes, gramajes y reposiciones de proveedores desde un mismo entorno.</li>
+                                    <li><strong>Motor de mise-en-place y Batch Prep:</strong> explosión diaria de recetas (CRON 02:00 AM) a insumos crudos y sub-recetas WIP con Picking Lists y lotes con vencimiento.</li>
+                                    <li><strong>Monitor WebSocket, kiosco y creación manual:</strong> valide tickets por QR, código o PIN seguro con descuento automático de stock FEFO/FIFO al instante.</li>
+                                    <li><strong>Alertas en tiempo real y auditoría física:</strong> notificaciones de stock bajo y vencimientos próximos, además de conteos físico vs. teórico con ajuste automático.</li>
                                 </ul>
                                 <a href="#contact" class="btn btn-primary">Ver flujo de cocina en demo</a>
                             </div>
@@ -633,7 +728,7 @@
                                         loading="lazy"
                                         decoding="async"
                                     >
-                                    <figcaption>Consola de tickets pendientes organizada por turno y horario de retiro.</figcaption>
+                                    <figcaption>Consola de tickets pendientes organizada por turno y horario de retiro en tiempo real.</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -644,14 +739,14 @@
                         <div class="role-panel-grid">
                             <div class="role-copy">
                                 <span class="mono-label">Recursos Humanos &amp; Bienestar</span>
-                                <h3>Mejor experiencia en el descanso y respaldo en deducción de nómina.</h3>
+                                <h3>Autogestión sin filas, billetera de puntos y blindaje de alérgenos.</h3>
                                 <p>
-                                    Simplifique el día a día de sus colaboradores con autogestión móvil y asegure que cada persona con necesidades médicas reciba opciones aptas sin trámites manuales.
+                                    Brinde una experiencia moderna desde el teléfono o kiosco y garantice que cada persona con alergias o patologías médicas reciba un menú seguro sin trámites manuales.
                                 </p>
                                 <ul class="check-list">
-                                    <li><strong>Reserva ágil desde el celular:</strong> cada colaborador consulta el menú de su turno y confirma su elección en segundos.</li>
-                                    <li><strong>Protección ante restricciones médicas:</strong> censo dietario integrado para celiaquía, diabetes, hipertensión y alergias alimentarias.</li>
-                                    <li><strong>Reportes de consumo por empleado:</strong> trazabilidad clara para beneficios subsidiados o deducciones en liquidación de haberes.</li>
+                                    <li><strong>Reservas con cupos y lista de espera automática:</strong> ante una cancelación, el sistema reembolsa puntos y promueve automáticamente al siguiente comensal en espera.</li>
+                                    <li><strong>Bloqueo recursivo de alérgenos:</strong> valida ingredientes y sub-recetas al reservar, impidiendo selecciones inseguras y cubriendo el censo dietario.</li>
+                                    <li><strong>Onboarding simple, billetera y nómina:</strong> alta de personal por invitación, planes de suscripción con libro mayor de puntos y reportes de asistencia y deducción.</li>
                                 </ul>
                                 <a href="#contact" class="btn btn-primary">Evaluar para nuestra organización</a>
                             </div>
@@ -665,7 +760,7 @@
                                     >
                                     <div class="phone-showcase-caption">
                                         <strong>Ticket digital del colaborador</strong>
-                                        <span>Confirmación de plato, franja horaria, código QR y cancelación previa desde la web móvil.</span>
+                                        <span>Confirmación de plato, franja horaria, código QR y cancelación con reembolso automático.</span>
                                     </div>
                                 </div>
                             </div>
@@ -677,47 +772,47 @@
                         <div class="role-panel-grid">
                             <div class="role-copy">
                                 <span class="mono-label">Concesionarios &amp; Empresas de Catering</span>
-                                <h3>Operación multi-cliente con trazabilidad transparente y margen protegido.</h3>
+                                <h3>Infraestructura multi-tenant para operar múltiples empresas con margen protegido.</h3>
                                 <p>
-                                    Administre múltiples contratos corporativos o industriales desde una arquitectura multi-tenant diseñada para aislar datos, estandarizar procesos y respaldar su facturación.
+                                    Administre distintas cuentas corporativas desde una plataforma unificada con backoffice cross-tenant aislado, recetas estandarizadas y transparencia total en cada cierre.
                                 </p>
                                 <ul class="check-list">
-                                    <li><strong>Entorno aislado por cliente y sede:</strong> catálogos, turnos, topes de costo y usuarios independientes bajo una misma plataforma.</li>
-                                    <li><strong>Respaldo objetivo ante el cliente:</strong> entregue reportes PDF con raciones validadas, niveles de aceptación y cumplimiento dietario.</li>
-                                    <li><strong>Control de rentabilidad por contrato:</strong> compare el costo real por ración frente al valor pactado en cada cuenta.</li>
+                                    <li><strong>Aislamiento estricto por empresa:</strong> catálogos, turnos, topes de costo, usuarios, alérgenos e inventarios independientes por cada cliente (<code>companyId</code>).</li>
+                                    <li><strong>Backoffice administrativo segregado:</strong> gestión cross-tenant de empresas y usuarios con acceso y credenciales aisladas de la operación diaria.</li>
+                                    <li><strong>Reportes ejecutivos y hoja de ruta multi-sede:</strong> entregue métricas de asistencia, aceptación y mermas en PDF (y acceda próximamente a cocina central y transferencias entre sedes en Fase 3).</li>
                                 </ul>
-                                <a href="#contact" class="btn btn-primary">Consultar por alianza multi-sede</a>
+                                <a href="#contact" class="btn btn-primary">Consultar por alianza comercial</a>
                             </div>
                             <div class="role-visual">
                                 <div class="tenant-architecture-card" aria-label="Esquema de operación multi-cliente para concesionarios">
                                     <div class="tenant-card-header">
-                                        <span class="mono-label">Consola Multi-Tenant</span>
-                                        <strong>Aislamiento por cuenta corporativa</strong>
+                                        <span class="mono-label">Backoffice Multi-Tenant</span>
+                                        <strong>Aislamiento lógico por cuenta corporativa</strong>
                                     </div>
                                     <div class="tenant-nodes">
                                         <div class="tenant-node">
                                             <div>
                                                 <strong>Planta Industrial A</strong>
-                                                <span>3 turnos 24/7 &middot; Costeo FIFO independiente</span>
+                                                <span>Turnos 24/7 &middot; Producción WIP &amp; FEFO</span>
                                             </div>
                                             <span class="status-pill status-pill--ok">Aislado</span>
                                         </div>
                                         <div class="tenant-node">
                                             <div>
-                                                <strong>Sede Corporativa B</strong>
-                                                <span>Almuerzo subsidiado &middot; Reporte nómina</span>
+                                                <strong>Cuenta Corporativa B</strong>
+                                                <span>Billetera de puntos &middot; Reporte nómina</span>
                                             </div>
                                             <span class="status-pill status-pill--ok">Aislado</span>
                                         </div>
                                         <div class="tenant-node">
                                             <div>
-                                                <strong>Centro de Salud C</strong>
-                                                <span>Censo dietario estricto &middot; Auditoría PDF</span>
+                                                <strong>Institución de Salud C</strong>
+                                                <span>Bloqueo recursivo alérgenos &middot; BI PDF</span>
                                             </div>
                                             <span class="status-pill status-pill--ok">Aislado</span>
                                         </div>
                                     </div>
-                                    <p class="tenant-footnote">Separación lógica por organización (<code>companyId</code>), reglas de acceso RBAC y reportes individuales por contrato.</p>
+                                    <p class="tenant-footnote">Separación por organización (<code>companyId</code>), salas WebSocket autenticadas y reportes independientes por cliente.</p>
                                 </div>
                             </div>
                         </div>
@@ -903,8 +998,8 @@
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                             </svg>
                         </div>
-                        <h3>Aislamiento lógico multi-tenant</h3>
-                        <p>Separación estricta de datos por organización (<code>companyId</code>) en la capa de acceso y repositorios, evitando cruces de información entre empresas o contratos.</p>
+                        <h3>Aislamiento multi-tenant y backoffice segregado</h3>
+                        <p>Separación estricta por empresa (<code>companyId</code>) en base de datos, guards de acceso y observaciones dietarias, junto con un Backoffice administrativo aislado con secreto JWT independiente.</p>
                     </article>
 
                     <article class="security-card reveal">
@@ -914,8 +1009,8 @@
                                 <path d="m9 12 2 2 4-4"/>
                             </svg>
                         </div>
-                        <h3>Control de acceso RBAC &amp; JWT</h3>
-                        <p>Matriz de permisos diferenciada por perfil (Administrador de Empresa, Cocina/Operaciones y Comensal) con autenticación basada en tokens criptográficos JWT.</p>
+                        <h3>RBAC, WebSockets autenticados y kiosco seguro</h3>
+                        <p>Permisos por rol (Super Admin, Admin de Empresa, Cocina y Comensal), validación segura de PIN en kiosco y autenticación criptográfica en canales WebSocket para evitar cruces entre salas.</p>
                     </article>
 
                     <article class="security-card reveal">
@@ -927,8 +1022,8 @@
                                 <line x1="16" y1="17" x2="8" y2="17"/>
                             </svg>
                         </div>
-                        <h3>Soporte documental HACCP &amp; BPM</h3>
-                        <p>Registro trazable de lotes de proveedores, vencimientos, movimientos de inventario y motivos de merma para respaldar inspecciones internas y sanitarias.</p>
+                        <h3>Integridad transaccional FEFO/FIFO y auditoría</h3>
+                        <p>Deducción FEFO/FIFO con bloqueo transaccional en base de datos para evitar <em>phantom stock</em> en horarios pico, registro inmutable de movimientos de stock, lotes, vencimientos y mermas.</p>
                     </article>
 
                     <article class="security-card reveal">
@@ -939,9 +1034,68 @@
                                 <path d="M22 4 12 14"/>
                             </svg>
                         </div>
-                        <h3>Infraestructura cloud y cifrado TLS</h3>
-                        <p>Acceso 100% web y móvil (PWA) sin software local que mantener, tráfico cifrado en tránsito mediante TLS y copias de respaldo automatizadas.</p>
+                        <h3>Blindaje dietario verificado y cifrado TLS</h3>
+                        <p>Validación recursiva de alérgenos en platos, ingredientes y sub-recetas antes de confirmar cada reserva, tráfico cifrado mediante TLS y cobertura de pruebas automatizadas.</p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             ENTERPRISE ROADMAP (TRANSPARENT PHASE 3 & HORIZON)
+             ============================================================== -->
+        <section class="section section--tinted" id="roadmap" aria-labelledby="roadmap-title">
+            <div class="container">
+                <div class="section-header section-header--split">
+                    <div>
+                        <p class="eyebrow">Hoja de ruta transparente · Fase 3</p>
+                        <h2 id="roadmap-title" class="section-title">
+                            Próximas capacidades Enterprise en nuestra hoja de ruta
+                        </h2>
+                    </div>
+                    <p class="section-lead">
+                        Diferenciamos con transparencia lo que ya está operativo hoy de las iniciativas planificadas para organizaciones multi-planta y cocinas centrales de alta escala.
+                    </p>
+                </div>
+
+                <div class="roadmap-grid">
+                    <article class="roadmap-card reveal">
+                        <div class="roadmap-card-head">
+                            <span class="mono-label">Fase 3 &middot; Etapa 1</span>
+                            <span class="roadmap-badge">Planificado</span>
+                        </div>
+                        <h3>Copago Corporativo y Exportación HRIS</h3>
+                        <p>Motor de políticas dinámicas de subsidio (100% subsidiado, copago porcentual, tope diario o por área) con desglose transparente para el comensal y exportación de novedades en <strong>CSV (RFC 4180)</strong> y <strong>SAP HCM</strong> con control anti-doble descuento.</p>
+                    </article>
+
+                    <article class="roadmap-card reveal">
+                        <div class="roadmap-card-head">
+                            <span class="mono-label">Fase 3 &middot; Etapa 2</span>
+                            <span class="roadmap-badge">Planificado</span>
+                        </div>
+                        <h3>Arquitectura Multi-Sede y Cocina Central</h3>
+                        <p>Modelo jerárquico <strong>Empresa &rarr; Campus/Sede &rarr; Comedor / Cocina Central</strong>, transferencias trazables de stock entre sedes con registro de discrepancias, previsión consolidada o por comedor y selector de campus para comensales.</p>
+                    </article>
+
+                    <article class="roadmap-card reveal">
+                        <div class="roadmap-card-head">
+                            <span class="mono-label">Fase 3 &middot; Etapa 3</span>
+                            <span class="roadmap-badge">Planificado</span>
+                        </div>
+                        <h3>KDS Industrial por Estaciones y Línea Rápida</h3>
+                        <p>Flujo completo de estados en cocina (<em>En cola &rarr; Preparando &rarr; Listo &rarr; Entregado</em>), enrutamiento a estaciones (caliente, frío, postres y dietas especiales), modo oscuro táctil y despacho ultrarrápido con lectores de código de barras / RFID.</p>
+                    </article>
+                </div>
+
+                <div class="horizon-band reveal" aria-label="Horizonte de integraciones y cumplimiento futuro">
+                    <span class="horizon-label">Horizonte tecnológico</span>
+                    <ul class="horizon-list">
+                        <li>Pasarelas de pago (Stripe / Mercado Pago)</li>
+                        <li>Modo offline PWA/Kiosco y credenciales RFID/NFC (Mifare/HID)</li>
+                        <li>Planillas digitales APPCC/HACCP (termometría y muestras testigo 72h)</li>
+                        <li>Predicción híbrida de asistencia y reportes ESG</li>
+                        <li>Integraciones SCIM/HRIS (Workday, Active Directory, BambooHR) y compras cXML/EDI</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -968,27 +1122,27 @@
                 <div class="faq-list">
                     <details class="faq-item" open>
                         <summary>¿Necesitamos comprar hardware especializado para la cocina o el comedor?</summary>
-                        <p>No. TicMeal es una plataforma web y aplicación móvil progresiva (PWA). El monitor de despacho funciona en cualquier tablet, pantalla o PC con navegador en la cocina, y los comensales reservan y presentan su pase QR desde su propio teléfono o mediante validación por código.</p>
+                        <p>No. TicMeal funciona como plataforma web y aplicación móvil progresiva (PWA). El monitor de tickets en tiempo real y el modo kiosco operan en cualquier tablet, pantalla o PC con navegador, mientras los comensales reservan desde su teléfono y validan con QR, código o PIN seguro.</p>
                     </details>
 
                     <details class="faq-item">
-                        <summary>¿Soporta plantas industriales con turnos rotativos o servicio 24/7?</summary>
-                        <p>Sí. Puede configurar múltiples turnos diarios (desayuno, almuerzo, merienda, cena o turno noche) con ventanas horarias independientes, menús específicos por franja y gestión diferenciada por sede.</p>
+                        <summary>¿Cómo funciona el control de cupos, la lista de espera y la producción diaria?</summary>
+                        <p>Cada franja horaria cuenta con control transaccional de cupos y lista de espera automática por prioridad. Si un colaborador cancela, el sistema reembolsa puntos, promueve al siguiente en espera y resincroniza el picking list. Además, el motor de producción ejecuta diariamente a las 02:00 AM la explosión de recetas a insumos y sub-recetas WIP.</p>
                     </details>
 
                     <details class="faq-item">
                         <summary>¿Cómo se integran los consumos con administración y deducción en nómina?</summary>
-                        <p>Cada ticket validado queda asociado al comensal, fecha, turno y valor correspondiente. Desde el módulo de Reportes e Inteligencia puede consultar la pestaña de Deducción en Nómina y Costos vs. Recaudación, además de exportar reportes en PDF para respaldo administrativo.</p>
+                        <p>Hoy cada ticket validado alimenta el reporte consolidado de Deducción en Nómina, Costos vs. Recaudación y pasivo de puntos, con exportación en PDF. En nuestra Fase 3 planificada incorporaremos además políticas avanzadas de copago escalonado y exportación directa en formatos CSV (RFC 4180) y SAP HCM.</p>
                     </details>
 
                     <details class="faq-item">
                         <summary>¿Sirve tanto para empresas con comedor propio como para concesionarios de catering?</summary>
-                        <p>Sí. Su arquitectura multi-tenant permite tanto a una empresa gestionar sus propias sedes como a un concesionario administrar múltiples clientes corporativos con catálogos, inventarios, usuarios y reportes completamente aislados.</p>
+                        <p>Sí. Su arquitectura multi-tenant con Backoffice aislado permite operar múltiples empresas con catálogos, inventarios FEFO/FIFO, alérgenos y reportes completamente separados. Adicionalmente, en Fase 3 estamos incorporando la jerarquía de campus/comedor satélite y transferencias de stock desde cocina central.</p>
                     </details>
 
                     <details class="faq-item">
-                        <summary>¿Cómo gestiona la plataforma a colaboradores con alergias, celiaquía o diabetes?</summary>
-                        <p>Las patologías y restricciones alimentarias se centralizan en el censo dietario. Al planificar menús, el sistema contempla estas condiciones para garantizar opciones aptas en cada turno y alertar cuando el catálogo actual no cubre alguna restricción registrada.</p>
+                        <summary>¿Cómo protege la plataforma a colaboradores con alergias, celiaquía o diabetes?</summary>
+                        <p>TicMeal ejecuta validación recursiva sobre platos, ingredientes y sub-recetas al momento de reservar: los alérgenos declarados bloquean estrictamente la reserva para evitar errores, y las preferencias dietarias requieren confirmación explícita. Asimismo, el planificador con IA verifica la cobertura del censo dietario en cada turno.</p>
                     </details>
                 </div>
             </div>
@@ -1010,7 +1164,7 @@
                         <ul class="brief-list">
                             <li>
                                 <strong>Recorrido en vivo (15–20 min)</strong>
-                                <span>Demostración práctica de despacho, inventario FIFO, planificador IA y reportes de costos.</span>
+                                <span>Demostración práctica de producción y Picking Lists, inventario FEFO/FIFO, monitor en vivo, planificador IA y reportes BI.</span>
                             </li>
                             <li>
                                 <strong>Análisis de alcance y sedes</strong>
@@ -1158,6 +1312,7 @@
                         <li><a href="#plataforma">Módulos operativos</a></li>
                         <li><a href="#calculadora">Simulador financiero</a></li>
                         <li><a href="#seguridad">Arquitectura y Seguridad</a></li>
+                        <li><a href="#roadmap">Roadmap Enterprise</a></li>
                     </ul>
                 </div>
 
