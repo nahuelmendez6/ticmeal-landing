@@ -3,877 +3,1092 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TicMeal | Plataforma Integral de Gestión de Comedores con IA</title>
-    <meta name="description" content="Plataforma SaaS B2B integral para comedores corporativos e institucionales. Planificación de menús con Inteligencia Artificial, control de costos FIFO por lote, despacho KDS en tiempo real y seguridad multi-tenant.">
+    <title>TicMeal | Software B2B para la Gestión de Comedores Corporativos y Catering</title>
+    <meta name="description" content="Plataforma SaaS B2B para comedores corporativos, plantas industriales y concesionarios de catering. Planificación de menús con IA, inventario FIFO por lote, despacho en tiempo real y control de costos.">
+    <meta name="theme-color" content="#0E1726">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TicMeal | Control Operativo y Financiero para Comedores Corporativos">
+    <meta property="og:description" content="Planifique menús con IA sobre su censo dietario, controle el costo por ración con inventario FIFO y elimine filas en cambios de turno.">
+    <meta property="og:image" content="assets/costos.png">
+    <meta property="og:locale" content="es_AR">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="icon" href="assets/pwa-192x192.png" type="image/png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" href="assets/pwa-192x192.png">
+
+    <!-- Typography: Plus Jakarta Sans (Display), Inter (UI/Body), JetBrains Mono (Data/Specs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="light-theme">
+<body>
+    <!-- Skip Link for Keyboard Accessibility -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-    <!-- Top Announcement Bar (Executive Style) -->
-    <div class="top-announcement">
-        <div class="container announcement-content">
-            <span class="announcement-badge">Novedad v2.5</span>
-            <span class="announcement-text">Descubra el Copiloto de IA Gastronómica impulsado por Google Gemini para planificar menús en segundos.</span>
-            <a href="#copiloto-ia" class="announcement-link">
-                <span>Conocer más</span>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="link-arrow"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    <!-- Primary Navigation -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="#hero" class="brand" aria-label="TicMeal Inicio">
+                <img src="assets/pwa-192x192.png" alt="" class="brand-mark" width="32" height="32">
+                <span class="brand-wordmark">Tic<span>Meal</span></span>
             </a>
-        </div>
-    </div>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <img src="assets/logo-navbar.png" alt="TicMeal Enterprise Logo">
-                <span class="logo-enterprise-badge">Enterprise</span>
-            </a>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <span class="hamburger"></span>
+            <nav class="primary-nav" aria-label="Navegación principal">
+                <ul class="nav-list" id="nav-menu">
+                    <li><a href="#problema" class="nav-link">Desafíos</a></li>
+                    <li><a href="#plataforma" class="nav-link">Plataforma</a></li>
+                    <li><a href="#roles" class="nav-link">Por Área</a></li>
+                    <li><a href="#calculadora" class="nav-link">Simulador</a></li>
+                    <li><a href="#seguridad" class="nav-link">Seguridad</a></li>
+                    <li class="nav-cta-item">
+                        <a href="#contact" class="btn btn-primary btn-sm">Solicitar demo</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button
+                type="button"
+                class="nav-toggle"
+                id="nav-toggle"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+            >
+                <span class="hamburger" aria-hidden="true"></span>
             </button>
-            <ul class="nav-links">
-                <li><a href="#solucion">Solución</a></li>
-                <li><a href="#copiloto-ia">Copiloto IA</a></li>
-                <li><a href="#roles">Por Rol</a></li>
-                <li><a href="#plataforma">Plataforma</a></li>
-                <li><a href="#calculadora">Calculadora ROI</a></li>
-                <li><a href="#seguridad">Seguridad</a></li>
-                <li><a href="#contact" class="btn-primary nav-cta">Solicitar Demo</a></li>
-            </ul>
-        </div>
-    </nav>
-    <div class="nav-overlay" id="nav-overlay"></div>
-
-    <!-- Hero Section (Clean B2B Corporate Layout) -->
-    <header class="hero" id="hero">
-        <div class="hero-pattern-bg"></div>
-        <div class="container hero-container">
-            <div class="hero-grid">
-                <!-- Left: Headline & CTAs -->
-                <div class="hero-content animate-on-load">
-                    <div class="hero-kicker">
-                        <span class="kicker-dot"></span>
-                        <span>IA Gastronómica &bull; Arquitectura Multi-Tenant</span>
-                    </div>
-                    <h1 class="hero-title">El software integral para transformar comedores corporativos en <span class="hero-highlight">operaciones rentables</span>.</h1>
-                    <p class="hero-subtitle">Automatice la planificación de menús con Inteligencia Artificial, reduzca hasta un 25% de desperdicio con costeo FIFO por lote y garantice cero filas con despacho KDS en tiempo real.</p>
-                    
-                    <div class="hero-actions">
-                        <a href="#contact" class="btn-primary">
-                            <span>Agendar Demo Personalizada (15 min)</span>
-                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-                        </a>
-                        <a href="#calculadora" class="btn-secondary">
-                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7h6M7 11h6M7 15h3"/></svg>
-                            <span>Calcular Ahorro de mi Comedor</span>
-                        </a>
-                    </div>
-
-                    <div class="hero-trust-indicators">
-                        <div class="trust-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Aislamiento Multi-Tenant</span>
-                        </div>
-                        <div class="trust-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Despacho KDS en Tiempo Real</span>
-                        </div>
-                        <div class="trust-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Trazabilidad Normas HACCP</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Structured Enterprise Product Canvas -->
-                <div class="hero-showcase animate-on-load">
-                    <div class="showcase-window">
-                        <div class="window-topbar">
-                            <div class="window-dots">
-                                <span class="dot dot-close"></span>
-                                <span class="dot dot-min"></span>
-                                <span class="dot dot-max"></span>
-                            </div>
-                            <div class="window-title-bar">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                                <span>Monitor KDS Cocina &bull; Consola de Despacho en Vivo</span>
-                            </div>
-                            <div class="window-status">
-                                <span class="status-indicator"></span>
-                                <span>En Línea (Sede Central)</span>
-                            </div>
-                        </div>
-                        <div class="showcase-viewport">
-                            <img src="assets/kitchen-monitor.png" alt="Monitor KDS de Cocina en Tiempo Real" class="showcase-main-img">
-                            
-                            <!-- Anchored Technical Spec Cards -->
-                            <div class="showcase-dock">
-                                <div class="dock-card dock-ticket">
-                                    <div class="dock-header">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/><line x1="7" y1="16" x2="11" y2="16"/></svg>
-                                        <span>Autogestión Móvil</span>
-                                    </div>
-                                    <div class="dock-body">
-                                        <img src="assets/ticket.png" alt="Ticket Digital con QR y DNI" class="dock-ticket-img">
-                                        <div class="dock-info">
-                                            <strong>Pase Digital QR</strong>
-                                            <span>Validación en &lt; 3 seg</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="dock-card dock-kpi">
-                                    <div class="dock-kpi-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-                                    </div>
-                                    <div class="dock-kpi-data">
-                                        <span class="dock-kpi-label">Control de Merma FIFO</span>
-                                        <span class="dock-kpi-val">-22.4%</span>
-                                        <span class="dock-kpi-sub">Ahorro auditado en insumos</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </header>
+    <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 
-    <!-- Solución & Pilares Operativos -->
-    <section class="social-proof-bar" id="solucion">
-        <div class="container">
-            <div class="section-lead text-center">
-                <span class="section-kicker">Capacidades Operativas</span>
-                <h2 class="section-heading-clean">Tecnología integral diseñada para resolver la complejidad operativa de comedores corporativos</h2>
-            </div>
+    <main id="main-content">
+        <!-- ==============================================================
+             HERO SECTION: VALUE PROPOSITION + INTERACTIVE PRODUCT PREVIEW
+             ============================================================== -->
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Software B2B para comedores corporativos y catering</p>
+                    <h1 id="hero-title" class="hero-title">
+                        Control operativo y financiero de punta a punta para su comedor corporativo.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Centralice la planificación de menús con IA sobre el censo dietario, controle el costo por ración con inventario FIFO por lote y agilice los cambios de turno con validación digital y despacho en tiempo real.
+                    </p>
 
-            <div class="pillars-grid">
-                <div class="pillar-card animate-on-scroll">
-                    <div class="pillar-header">
-                        <div class="pillar-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                        </div>
-                        <span class="pillar-tag">MOD-FIFO</span>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary btn-lg">
+                            <span>Agendar demostración</span>
+                            <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#calculadora" class="btn btn-secondary btn-lg">
+                            <span>Simular impacto financiero</span>
+                        </a>
                     </div>
-                    <h3 class="pillar-title">Inventario FIFO por Lote</h3>
-                    <p class="pillar-desc">Trazabilidad completa de insumos, control de caducidades y costeo exacto por ración sin desvíos.</p>
+
+                    <dl class="hero-facts" aria-label="Fundamentos técnicos de la plataforma">
+                        <div class="fact-item">
+                            <dt>Arquitectura Multi-Tenant</dt>
+                            <dd>Aislamiento por empresa y sede</dd>
+                        </div>
+                        <div class="fact-item">
+                            <dt>Despacho en vivo &amp; QR</dt>
+                            <dd>Sin hardware propietario</dd>
+                        </div>
+                        <div class="fact-item">
+                            <dt>Costeo FIFO &amp; Nómina</dt>
+                            <dd>Trazabilidad y reportes PDF</dd>
+                        </div>
+                    </dl>
                 </div>
 
-                <div class="pillar-card animate-on-scroll">
-                    <div class="pillar-header">
-                        <div class="pillar-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
-                        </div>
-                        <span class="pillar-tag">MOD-IA</span>
-                    </div>
-                    <h3 class="pillar-title">Copiloto IA Gastronómica</h3>
-                    <p class="pillar-desc">Planificación de menús multi-turno con grounding estricto de catálogo y balance nutricional asistido.</p>
-                </div>
-
-                <div class="pillar-card animate-on-scroll">
-                    <div class="pillar-header">
-                        <div class="pillar-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                        </div>
-                        <span class="pillar-tag">MOD-KDS</span>
-                    </div>
-                    <h3 class="pillar-title">Despacho KDS en Vivo</h3>
-                    <p class="pillar-desc">Comandas sincronizadas en cocina en tiempo real y despacho ágil por comensal mediante DNI o QR.</p>
-                </div>
-
-                <div class="pillar-card animate-on-scroll">
-                    <div class="pillar-header">
-                        <div class="pillar-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-                        </div>
-                        <span class="pillar-tag">MOD-HACCP</span>
-                    </div>
-                    <h3 class="pillar-title">Blindaje de Alérgenos</h3>
-                    <p class="pillar-desc">Cruce automatizado con el censo dietario para prevenir riesgos alimentarios y cumplir normativas de salud.</p>
-                </div>
-            </div>
-
-            <!-- Target Industry Vertical Bar (Clean SVGs) -->
-            <div class="industry-bar animate-on-scroll">
-                <span class="industry-bar-label">Sectores Optimizados:</span>
-                <div class="industry-chips">
-                    <div class="industry-chip">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M6 20V8l6-4v16M12 10l6-4v14"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="14" r="1"/><circle cx="15" cy="18" r="1"/></svg>
-                        <span>Plantas Industriales &amp; Manufactura</span>
-                    </div>
-                    <div class="industry-chip">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
-                        <span>Parques Tecnológicos &amp; Corporativos</span>
-                    </div>
-                    <div class="industry-chip">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
-                        <span>Concesionarios de Catering Institucional</span>
-                    </div>
-                    <div class="industry-chip">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                        <span>Clínicas, Sanatorios &amp; Educación</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Copilot Showcase (Gemini Powered - Technical Architecture Style) -->
-    <section class="ai-feature-section" id="copiloto-ia">
-        <div class="container">
-            <div class="ai-banner animate-on-scroll">
-                <div class="ai-banner-grid">
-                    <div class="ai-banner-content">
-                        <div class="badge-module">
-                            <span class="badge-tech-tag">MOTOR DE IA GASTRONÓMICA</span>
-                            <span class="badge-tech-model">Google Gemini 2.5 Flash</span>
-                        </div>
-                        <h2 class="ai-heading">Copiloto de IA Gastronómica</h2>
-                        <p class="ai-lead">Planifique semanas de servicio multi-turno en segundos con la asistencia de Google Gemini 2.5 Flash, reduciendo hasta un 80% el tiempo de ingeniería de menús.</p>
-                        
-                        <div class="ai-points">
-                            <div class="ai-point">
-                                <div class="ai-point-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                                </div>
-                                <div class="ai-point-text">
-                                    <h4>Inferencia Automática de Mermas y Rendimientos</h4>
-                                    <p>La IA calcula factores de rendimiento térmico, tabla nutricional y consolidación de alérgenos a partir del insumo en catálogo.</p>
-                                </div>
-                            </div>
-
-                            <div class="ai-point">
-                                <div class="ai-point-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-                                </div>
-                                <div class="ai-point-text">
-                                    <h4>Grounding Estricto de Catálogo (Cero Platos Fantasma)</h4>
-                                    <p>El planificador solo utiliza platos con stock verificado en su inventario. Si faltan opciones aptas para comensales celíacos o diabéticos, emite alertas preventivas.</p>
-                                </div>
-                            </div>
-
-                            <div class="ai-point">
-                                <div class="ai-point-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                                </div>
-                                <div class="ai-point-text">
-                                    <h4>Planificación Guiada por el Censo Dietario</h4>
-                                    <p>El algoritmo lee las observaciones médicas de los comensales (alergias, celiaquía, diabetes, veganismo) y estructura turnos seguros para cada colaborador.</p>
-                                </div>
+                <!-- Interactive Real-Product Preview Frame -->
+                <div class="hero-stage">
+                    <div class="product-frame">
+                        <div class="product-frame-header">
+                            <div class="frame-tabs" role="tablist" aria-label="Vistas reales de la plataforma TicMeal">
+                                <button
+                                    type="button"
+                                    class="frame-tab is-active"
+                                    role="tab"
+                                    id="hero-tab-costos"
+                                    aria-selected="true"
+                                    aria-controls="hero-panel-costos"
+                                    data-hero-target="hero-panel-costos"
+                                >Analítica y Costos</button>
+                                <button
+                                    type="button"
+                                    class="frame-tab"
+                                    role="tab"
+                                    id="hero-tab-kds"
+                                    aria-selected="false"
+                                    aria-controls="hero-panel-kds"
+                                    data-hero-target="hero-panel-kds"
+                                >Despacho Cocina</button>
+                                <button
+                                    type="button"
+                                    class="frame-tab"
+                                    role="tab"
+                                    id="hero-tab-ia"
+                                    aria-selected="false"
+                                    aria-controls="hero-panel-ia"
+                                    data-hero-target="hero-panel-ia"
+                                >Planificador IA</button>
+                                <button
+                                    type="button"
+                                    class="frame-tab"
+                                    role="tab"
+                                    id="hero-tab-ticket"
+                                    aria-selected="false"
+                                    aria-controls="hero-panel-ticket"
+                                    data-hero-target="hero-panel-ticket"
+                                >Pase Móvil QR</button>
                             </div>
                         </div>
 
-                        <div class="ai-cta-row">
-                            <a href="#contact" class="btn-primary">
-                                <span>Solicitar Demostración de IA</span>
-                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-                            </a>
-                        </div>
-                    </div>
+                        <div class="product-frame-viewport">
+                            <div class="frame-panel is-active" id="hero-panel-costos" role="tabpanel" aria-labelledby="hero-tab-costos">
+                                <img
+                                    src="assets/costos.png"
+                                    alt="Panel de Reportes e Inteligencia de TicMeal mostrando presupuesto objetivo, costo promedio por ración, matriz de menús, varianza real vs teórica y deducción en nómina"
+                                    class="frame-screenshot"
+                                    fetchpriority="high"
+                                    decoding="async"
+                                >
+                                <div class="frame-caption">
+                                    <strong>Reportes e Inteligencia Financiera</strong>
+                                    <span>Matriz Costo vs. Aceptación, Varianza AvT, exportación PDF y deducción en nómina.</span>
+                                </div>
+                            </div>
 
-                    <div class="ai-banner-visual">
-                        <div class="code-preview-mockup">
-                            <div class="preview-header">
-                                <div class="window-dots">
-                                    <span class="dot dot-close"></span>
-                                    <span class="dot dot-min"></span>
-                                    <span class="dot dot-max"></span>
+                            <div class="frame-panel" id="hero-panel-kds" role="tabpanel" aria-labelledby="hero-tab-kds" hidden>
+                                <img
+                                    src="assets/kitchen-monitor.png"
+                                    alt="Consola de validación y tickets pendientes en cocina de TicMeal por turno"
+                                    class="frame-screenshot"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                                <div class="frame-caption">
+                                    <strong>Servicio en Vivo y Validación de Tickets</strong>
+                                    <span>Comandas sincronizadas por turno con código y validación instantánea en línea de entrega.</span>
                                 </div>
-                                <span class="preview-title">Gemini AI Menu &amp; Recipe Engine</span>
-                                <span class="preview-badge">Grounding Activo</span>
                             </div>
-                            <div class="preview-canvas">
-                                <img src="assets/item-recipe.png" alt="Ficha Técnica Inteligente con Cálculo de Costos y Alérgenos" class="ai-preview-img">
-                            </div>
-                            <div class="ai-output-badge">
-                                <div class="badge-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+
+                            <div class="frame-panel" id="hero-panel-ia" role="tabpanel" aria-labelledby="hero-tab-ia" hidden>
+                                <img
+                                    src="assets/item-recipe.png"
+                                    alt="Planificador Inteligente de Menús de TicMeal con tope presupuestario y cobertura del censo dietario"
+                                    class="frame-screenshot"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                                <div class="frame-caption">
+                                    <strong>Planificador Inteligente de Menús (IA)</strong>
+                                    <span>Configuración de costo máximo objetivo, directivas del chef y garantía sobre censo dietario.</span>
                                 </div>
-                                <div class="badge-text-wrap">
-                                    <strong>Ficha técnica generada en 2.4s</strong>
-                                    <span>Vinculada con lotes existentes y cálculo FIFO exacto</span>
+                            </div>
+
+                            <div class="frame-panel frame-panel--mobile" id="hero-panel-ticket" role="tabpanel" aria-labelledby="hero-tab-ticket" hidden>
+                                <div class="mobile-preview-stage">
+                                    <div class="mobile-device-shell">
+                                        <img
+                                            src="assets/ticket.png"
+                                            alt="Ticket digital móvil de TicMeal con código QR, turno asignado y plato confirmado"
+                                            class="mobile-screenshot"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </div>
+                                    <div class="mobile-preview-notes">
+                                        <span class="mono-label">Autogestión del comensal</span>
+                                        <h3>Pase digital sin filas ni papel</h3>
+                                        <p>Cada colaborador reserva su opción según turno y restricciones médicas, y presenta su código QR o código de ticket al retirar.</p>
+                                        <ul>
+                                            <li>Confirmación de plato y franja horaria</li>
+                                            <li>Cancelación previa para evitar sobreproducción</li>
+                                            <li>Funciona desde el navegador móvil (PWA)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="frame-caption">
+                                    <strong>Experiencia del Comensal</strong>
+                                    <span>Reserva previa desde el teléfono y retiro ágil mediante código QR o código de ticket.</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Persona Switcher Section (Executive Stakeholder Navigation) -->
-    <section class="persona-section" id="roles">
-        <div class="container">
-            <div class="section-header text-center animate-on-scroll">
-                <span class="section-kicker">Adaptabilidad Institucional</span>
-                <h2 class="section-heading-clean">Una plataforma diseñada para cada tomador de decisiones</h2>
-                <p class="section-subtitle">Descubra cómo TicMeal resuelve los desafíos específicos de cada área de su empresa.</p>
+            <!-- Target Sectors Strip -->
+            <div class="sector-strip">
+                <div class="container sector-strip-inner">
+                    <span class="sector-strip-label">Diseñado para operaciones de alimentación institucional</span>
+                    <ul class="sector-list">
+                        <li>Plantas Industriales &amp; Manufactura</li>
+                        <li>Parques Corporativos &amp; Oficinas</li>
+                        <li>Concesionarios de Catering</li>
+                        <li>Clínicas, Sanatorios &amp; Educación</li>
+                    </ul>
+                </div>
             </div>
+        </section>
 
-            <!-- Role Tabs (No Emojis, Pure Professional SVGs) -->
-            <div class="persona-tabs animate-on-scroll">
-                <button class="persona-tab active" data-target="panel-cfo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-icon-svg"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                    <span>CFO &amp; Finanzas</span>
-                </button>
-                <button class="persona-tab" data-target="panel-ops">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-icon-svg"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                    <span>Cocina &amp; Operaciones</span>
-                </button>
-                <button class="persona-tab" data-target="panel-hr">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-icon-svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                    <span>RRHH &amp; Bienestar</span>
-                </button>
-                <button class="persona-tab" data-target="panel-catering">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-icon-svg"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-                    <span>Empresas de Catering</span>
-                </button>
+        <!-- ==============================================================
+             PROBLEM -> SOLUTION DIAGNOSIS
+             ============================================================== -->
+        <section class="section section--surface" id="problema" aria-labelledby="problema-title">
+            <div class="container">
+                <div class="section-header section-header--split">
+                    <div>
+                        <p class="eyebrow">El costo oculto de la gestión fragmentada</p>
+                        <h2 id="problema-title" class="section-title">
+                            Por qué los comedores corporativos pierden margen y control operativo
+                        </h2>
+                    </div>
+                    <p class="section-lead">
+                        Cuando la operación depende de planillas aisladas, vales en papel o estimaciones manuales, el comedor se convierte en una caja negra financiera y un cuello de botella diario.
+                    </p>
+                </div>
+
+                <div class="problem-grid">
+                    <article class="problem-card reveal">
+                        <span class="card-index">01</span>
+                        <h3 class="card-title">Sobreproducción y merma sin trazabilidad</h3>
+                        <p class="card-problem">
+                            Cocinar por estimación sin demanda confirmada genera desperdicio recurrente e impide distinguir pérdidas por caducidad, cocción o exceso de producción.
+                        </p>
+                        <div class="card-resolution">
+                            <span class="resolution-label">Cómo lo resuelve TicMeal</span>
+                            <p>Demanda anticipada por reserva de turno, descuento de inventario FIFO por lote y registro monetizado de mermas por motivo.</p>
+                        </div>
+                    </article>
+
+                    <article class="problem-card reveal">
+                        <span class="card-index">02</span>
+                        <h3 class="card-title">Desvíos entre presupuesto y costo real</h3>
+                        <p class="card-problem">
+                            La variación de precios de insumos y la falta de recetas estandarizadas ocultan el costo verdadero de cada ración hasta después del cierre mensual.
+                        </p>
+                        <div class="card-resolution">
+                            <span class="resolution-label">Cómo lo resuelve TicMeal</span>
+                            <p>Reportes de Varianza Real vs. Teórica (AvT), matriz Costo vs. Aceptación por plato y control contra el tope presupuestario contractual.</p>
+                        </div>
+                    </article>
+
+                    <article class="problem-card reveal">
+                        <span class="card-index">03</span>
+                        <h3 class="card-title">Filas en cambios de turno y errores de cierre</h3>
+                        <p class="card-problem">
+                            El control manual en la línea de entrega consume tiempo de descanso del personal y obliga a conciliar planillas a fin de mes para facturar o descontar en nómina.
+                        </p>
+                        <div class="card-resolution">
+                            <span class="resolution-label">Cómo lo resuelve TicMeal</span>
+                            <p>Validación instantánea por código QR o código de ticket en la consola de cocina, con registro automático listo para deducción en nómina.</p>
+                        </div>
+                    </article>
+
+                    <article class="problem-card reveal">
+                        <span class="card-index">04</span>
+                        <h3 class="card-title">Riesgo alimentario en dietas especiales</h3>
+                        <p class="card-problem">
+                            Gestionar de forma informal a colaboradores celíacos, diabéticos o alérgicos expone a la empresa a incidentes sanitarios y reprocesos de último minuto.
+                        </p>
+                        <div class="card-resolution">
+                            <span class="resolution-label">Cómo lo resuelve TicMeal</span>
+                            <p>Censo dietario centralizado que guía la planificación de menús y alerta preventivamente si algún turno carece de cobertura segura.</p>
+                        </div>
+                    </article>
+                </div>
             </div>
+        </section>
 
-            <!-- Role Panels Container -->
-            <div class="persona-panels-wrapper">
-                <!-- Panel 1: CFO -->
-                <div class="persona-panel active" id="panel-cfo">
-                    <div class="persona-grid">
-                        <div class="persona-copy">
-                            <span class="persona-role-badge">Para Directores de Finanzas &amp; Compras</span>
-                            <h3>Control presupuestario estricto, costeo FIFO por lote y cero fugas operativas.</h3>
-                            <p>Elimine los desvíos entre compras presupuestadas y consumos reales. TicMeal aplica cálculo FIFO a cada ración considerando mermas de cocción y generando auditorías de inventario automáticas.</p>
-                            
-                            <ul class="persona-checklist">
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Costeo teórico vs. real:</strong> Monitoreo de desviaciones en tiempo real por cada plato producido.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Auditorías monetizadas de mermas:</strong> Registro con motivo y lote exacto para erradicar pérdidas invisibles.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Proyecciones de compras certeras:</strong> Abastecimiento basado en censos reales de consumo histórico.</span>
-                                </li>
+        <!-- ==============================================================
+             PLATFORM ARCHITECTURE & AI COPILOT
+             ============================================================== -->
+        <section class="section section--tinted" id="plataforma" aria-labelledby="plataforma-title">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">Plataforma integral</p>
+                    <h2 id="plataforma-title" class="section-title">
+                        Un sistema unificado desde la compra de insumos hasta el plato servido
+                    </h2>
+                    <p class="section-lead">
+                        Cada módulo comparte una única fuente de datos en tiempo real: lo que se planifica impacta en compras, lo que se despacha descuenta stock por lote y alimenta los reportes financieros.
+                    </p>
+                </div>
+
+                <!-- Highlighted Module: AI Menu Planner -->
+                <article class="ai-spotlight reveal" id="copiloto-ia" aria-labelledby="ai-title">
+                    <div class="ai-spotlight-copy">
+                        <div class="tech-badge-row">
+                            <span class="mono-pill">Copiloto de Planificación</span>
+                            <span class="mono-pill mono-pill--accent">Impulsado por Google Gemini</span>
+                        </div>
+                        <h3 id="ai-title" class="spotlight-title">
+                            Planificación de menús guiada por censo dietario y tope presupuestario
+                        </h3>
+                        <p class="spotlight-lead">
+                            Reduzca la carga manual de armar grillas multi-turno. El planificador asiste al equipo gastronómico respetando sus recetas, presupuesto objetivo y restricciones médicas registradas.
+                        </p>
+
+                        <ul class="feature-list">
+                            <li>
+                                <strong>Grounding estricto sobre su catálogo</strong>
+                                <span>Utiliza únicamente los platos e insumos definidos en su operación, evitando propuestas irreales o sin disponibilidad.</span>
+                            </li>
+                            <li>
+                                <strong>Cobertura algorítmica del censo dietario</strong>
+                                <span>Cruza automáticamente celiaquía, diabetes, alergias y preferencias registradas, proponiendo alternativas si detecta brechas.</span>
+                            </li>
+                            <li>
+                                <strong>Tope de costo objetivo y directivas del chef</strong>
+                                <span>Permite fijar un costo máximo por ración y reglas culinarias específicas (rotación de proteínas, cocciones, frecuencia).</span>
+                            </li>
+                        </ul>
+
+                        <div class="spotlight-actions">
+                            <a href="#contact" class="btn btn-primary">Ver planificador IA en vivo</a>
+                        </div>
+                    </div>
+
+                    <div class="ai-spotlight-media">
+                        <figure class="media-card media-card--dark">
+                            <img
+                                src="assets/item-recipe.png"
+                                alt="Interfaz del Planificador Inteligente de Menús de TicMeal configurando opciones por turno, costo máximo objetivo y directivas del chef"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>Configuración de reglas presupuestarias, directivas culinarias y cobertura dietaria antes de generar el menú.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <!-- 4 Modular Capabilities Grid -->
+                <div class="module-grid">
+                    <!-- Module 1: Cost Intelligence & Payroll -->
+                    <article class="module-card reveal">
+                        <div class="module-body">
+                            <span class="mono-label">Finanzas &amp; Analítica BI</span>
+                            <h3 class="module-title">Matriz de menús, varianza AvT y deducción en nómina</h3>
+                            <p class="module-desc">
+                                Evalúe qué platos combinan bajo costo y alta aceptación, detecte desviaciones entre consumo teórico y real, y exporte cierres en PDF listos para administración y RRHH.
+                            </p>
+                            <ul class="module-tags">
+                                <li>Costo vs. Aceptación</li>
+                                <li>Varianza Real vs. Teórica</li>
+                                <li>Deducción en Nómina</li>
+                                <li>Exportación PDF</li>
                             </ul>
-
-                            <div class="persona-cta-wrap">
-                                <a href="#calculadora" class="btn-primary">Calcular Retorno de Inversión</a>
-                            </div>
                         </div>
-                        <div class="persona-visual">
-                            <div class="persona-mockup-frame">
-                                <div class="mockup-header-bar">
-                                    <span class="mockup-title">Reporte Ejecutivo de Costos FIFO &bull; Sede Planta 01</span>
-                                </div>
-                                <img src="assets/costos.png" alt="Reporte de Costos y Rentabilidad FIFO">
-                                <div class="persona-caption">Panel Financiero: Costo Unitario FIFO &amp; Comparativo de Rendimiento</div>
-                            </div>
+                        <div class="module-visual">
+                            <img
+                                src="assets/costos.png"
+                                alt="Panel de Reportes e Inteligencia de TicMeal con indicadores de presupuesto, costo promedio y matriz de aceptación"
+                                class="module-screenshot"
+                                loading="lazy"
+                                decoding="async"
+                            >
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Panel 2: Operaciones -->
-                <div class="persona-panel" id="panel-ops">
-                    <div class="persona-grid">
-                        <div class="persona-copy">
-                            <span class="persona-role-badge">Para Jefes de Cocina &amp; Gerentes Operativos</span>
-                            <h3>Despacho KDS en vivo: cocina sincronizada, cero papel y ritmo constante.</h3>
-                            <p>Transforme el caos del horario pico en una línea de montaje ordenada. Los pedidos de los colaboradores ingresan automáticamente a las pantallas de cocina organizados por orden de llegada y turnos.</p>
-                            
-                            <ul class="persona-checklist">
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>KDS en tiempo real con WebSockets:</strong> Despacho sincronizado por sede sin demoras ni errores de comanda.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Alertas automáticas de stock bajo:</strong> Notificaciones tempranas antes de que ocurra un quiebre en la línea de servicio.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Estandarización de fichas técnicas:</strong> Gramajes, ingredientes y pasos de elaboración unificados para todo el personal.</span>
-                                </li>
+                    <!-- Module 2: Real-Time Dispatch -->
+                    <article class="module-card reveal">
+                        <div class="module-body">
+                            <span class="mono-label">Servicio en Vivo &amp; KDS</span>
+                            <h3 class="module-title">Despacho sincronizado y validación sin papel</h3>
+                            <p class="module-desc">
+                                Las reservas de cada turno aparecen en tiempo real en la pantalla de cocina. El personal valida cada entrega con un clic o escaneo QR, eliminando comandas físicas y demoras.
+                            </p>
+                            <ul class="module-tags">
+                                <li>Cola en tiempo real</li>
+                                <li>Validación QR / Código</li>
+                                <li>Filtro por turno</li>
+                                <li>Trazabilidad por comensal</li>
                             </ul>
-
-                            <div class="persona-cta-wrap">
-                                <a href="#contact" class="btn-primary">Ver Demo del Monitor KDS</a>
-                            </div>
                         </div>
-                        <div class="persona-visual">
-                            <div class="persona-mockup-frame">
-                                <div class="mockup-header-bar">
-                                    <span class="mockup-title">Monitor KDS de Línea &bull; Tiempo Real</span>
-                                </div>
-                                <img src="assets/kitchen-monitor.png" alt="Monitor KDS de Cocina en Vivo">
-                                <div class="persona-caption">Pantalla KDS en Tiempo Real con Indicadores de Preparación</div>
-                            </div>
+                        <div class="module-visual">
+                            <img
+                                src="assets/kitchen-monitor.png"
+                                alt="Consola de Tickets Pendientes en tiempo real para el servicio de almuerzo en TicMeal"
+                                class="module-screenshot"
+                                loading="lazy"
+                                decoding="async"
+                            >
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Panel 3: RRHH -->
-                <div class="persona-panel" id="panel-hr">
-                    <div class="persona-grid">
-                        <div class="persona-copy">
-                            <span class="persona-role-badge">Para Directores de RRHH &amp; Experiencia del Empleado</span>
-                            <h3>Almuerzos ágiles, sin filas y con nutrición 100% segura para cada colaborador.</h3>
-                            <p>Garantice que el descanso del personal sea reparador y no un laberinto de esperas. Su equipo autogestiona su vianda desde el teléfono o valida su ración en segundos con su DNI o PIN corporativo.</p>
-                            
-                            <ul class="persona-checklist">
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Validación veloz en menos de 3 segundos:</strong> Acceso ágil mediante credencial, PIN o código QR dinámico.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Blindaje ante restricciones médicas:</strong> Bloqueo proactivo de platos para colaboradores celíacos, diabéticos o alérgicos.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Gestión fluida de turnos:</strong> Distribución equitativa de la demanda para evitar saturaciones en el comedor.</span>
-                                </li>
+                    <!-- Module 3: FIFO Inventory & Waste Audit (Crisp Architectural UI Preview) -->
+                    <article class="module-card reveal">
+                        <div class="module-body">
+                            <span class="mono-label">Stock, Compras &amp; Mermas</span>
+                            <h3 class="module-title">Inventario FIFO por lote y auditoría de desperdicios</h3>
+                            <p class="module-desc">
+                                Cada ingreso de proveedor registra lote, costo unitario y vencimiento. Al validar tickets, el sistema descuenta stock bajo criterio FIFO y cuantifica mermas con causa auditable.
+                            </p>
+                            <ul class="module-tags">
+                                <li>Costeo FIFO por lote</li>
+                                <li>Alertas de vencimiento</li>
+                                <li>Compras y proveedores</li>
+                                <li>Registro de mermas</li>
                             </ul>
-
-                            <div class="persona-cta-wrap">
-                                <a href="#contact" class="btn-primary">Agendar Piloto en Comedor</a>
-                            </div>
                         </div>
-                        <div class="persona-visual">
-                            <div class="persona-mockup-frame">
-                                <div class="mockup-header-bar">
-                                    <span class="mockup-title">Planificación de Turnos y Aforos por Planta</span>
+                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de control de lotes FIFO y auditoría de mermas">
+                            <div class="ui-schematic">
+                                <div class="schematic-head">
+                                    <span>Auditoría de Stock &amp; Lotes FIFO</span>
+                                    <span class="schematic-status">Criterio: Primero en vencer</span>
                                 </div>
-                                <img src="assets/hours.png" alt="Planificación de Turnos y Aforos">
-                                <div class="persona-caption">Distribución Inteligente de Comensales por Ventana Horaria</div>
+                                <div class="schematic-table" role="presentation">
+                                    <div class="schematic-row schematic-row--head">
+                                        <span>Insumo / Lote</span>
+                                        <span>Vencimiento</span>
+                                        <span>Estado</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Pechuga de pollo</strong> <em>#L-2409</em></span>
+                                        <span class="mono-text">En 2 días</span>
+                                        <span class="status-pill status-pill--warn">Prioridad FIFO</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Aceite girasol 5L</strong> <em>#L-2381</em></span>
+                                        <span class="mono-text">45 días</span>
+                                        <span class="status-pill status-pill--ok">En stock</span>
+                                    </div>
+                                    <div class="schematic-row">
+                                        <span><strong>Merma registrada</strong> <em>Cocción</em></span>
+                                        <span class="mono-text">-1.8 kg</span>
+                                        <span class="status-pill status-pill--neutral">Auditado</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Panel 4: Concesionarios de Catering -->
-                <div class="persona-panel" id="panel-catering">
-                    <div class="persona-grid">
-                        <div class="persona-copy">
-                            <span class="persona-role-badge">Para Concesionarios &amp; Empresas de Catering</span>
-                            <h3>La infraestructura Multi-Tenant para operar múltiples clientes con rentabilidad garantizada.</h3>
-                            <p>Gestione decenas de clientes corporativos e industriales desde una única plataforma centralizada. Asegure el cumplimiento de los contratos de servicio (SLA) y ofrezca total transparencia a sus clientes.</p>
-                            
-                            <ul class="persona-checklist">
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Aislamiento estricto por cliente:</strong> Cada contrato cuenta con su propio catálogo, turnos, inventario y reglas de acceso.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Reportes ejecutivos automáticos:</strong> Entregue métricas transparentes de raciones servidas y mermas a la empresa cliente.</span>
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span><strong>Escalabilidad sin fricción técnica:</strong> Despliegue nuevos comedores en menos de 48 horas sin costo adicional de desarrollo.</span>
-                                </li>
+                    <!-- Module 4: Multi-Shift 24/7 & Dietary Census (Crisp Architectural UI Preview) -->
+                    <article class="module-card reveal">
+                        <div class="module-body">
+                            <span class="mono-label">Operación 24/7 &amp; Inocuidad</span>
+                            <h3 class="module-title">Turnos rotativos y blindaje del censo dietario</h3>
+                            <p class="module-desc">
+                                Configure ventanas horarias para plantas de operación continua y vincule cada comensal con sus patologías o restricciones alimentarias para proteger cada servicio.
+                            </p>
+                            <ul class="module-tags">
+                                <li>Turnos rotativos 24/7</li>
+                                <li>Control de ventanas</li>
+                                <li>Censo de alérgenos</li>
+                                <li>Multi-sede</li>
                             </ul>
-
-                            <div class="persona-cta-wrap">
-                                <a href="#contact" class="btn-primary">Solicitar Alianza Comercial</a>
-                            </div>
                         </div>
-                        <div class="persona-visual">
-                            <div class="persona-mockup-frame">
-                                <div class="mockup-header-bar">
-                                    <span class="mockup-title">Consola Multi-Cliente &bull; Vista de Concesionario</span>
+                        <div class="module-visual module-visual--schematic" aria-label="Esquema funcional de gestión de turnos y cobertura dietaria">
+                            <div class="ui-schematic">
+                                <div class="schematic-head">
+                                    <span>Turnos Activos &amp; Cobertura Dietaria</span>
+                                    <span class="schematic-status">Operación Continua</span>
                                 </div>
-                                <img src="assets/shift-menu.png" alt="Gestión de Menús por Sede y Cliente">
-                                <div class="persona-caption">Consola Centralizada: Catálogos de Menú por Sede y Turno</div>
+                                <div class="schematic-shifts" role="presentation">
+                                    <div class="shift-line">
+                                        <span class="shift-name">Desayuno</span>
+                                        <span class="mono-text">06:30 – 09:00</span>
+                                        <span class="status-pill status-pill--ok">Activo</span>
+                                    </div>
+                                    <div class="shift-line">
+                                        <span class="shift-name">Almuerzo</span>
+                                        <span class="mono-text">11:30 – 15:00</span>
+                                        <span class="status-pill status-pill--ok">Activo</span>
+                                    </div>
+                                    <div class="shift-line">
+                                        <span class="shift-name">Cena / Turno Noche</span>
+                                        <span class="mono-text">20:30 – 02:00</span>
+                                        <span class="status-pill status-pill--ok">Activo</span>
+                                    </div>
+                                </div>
+                                <div class="schematic-census" role="presentation">
+                                    <span>Censo cubierto:</span>
+                                    <span class="census-chip">Sin TACC</span>
+                                    <span class="census-chip">Hiposódico</span>
+                                    <span class="census-chip">Diabético</span>
+                                    <span class="census-chip">Vegetariano</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Bento Grid: Core Capabilities (Enterprise Modular Matrix) -->
-    <section class="platform-bento-section" id="plataforma">
-        <div class="container">
-            <div class="section-header text-center animate-on-scroll">
-                <span class="section-kicker">Ecosistema Tecnológico</span>
-                <h2 class="section-heading-clean">Ingeniería de software al servicio de la alimentación institucional</h2>
-                <p class="section-subtitle">Arquitectura modular integrada para controlar cada aspecto operativo y financiero de su servicio gastronómico.</p>
-            </div>
-
-            <div class="bento-grid">
-                <!-- Bento 1: AI Planner -->
-                <div class="bento-card animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-AI-01</span>
-                            <span class="bento-spec">Inteligencia Artificial</span>
-                        </div>
-                        <h3>Copiloto de Menús y Recetas Inteligentes</h3>
-                        <p>Diseño automático de ofertas gastronómicas multi-turno. Cruce instantáneo de existencias de inventario con las restricciones médicas de sus comensales para una planificación sin fallas.</p>
-                        <div class="bento-tags">
-                            <span>Gemini 2.5 Flash</span>
-                            <span>Grounding de Stock</span>
-                            <span>Cálculo de Mermas</span>
-                        </div>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/item-recipe.png" alt="Ingeniería de Recetas con IA">
-                    </div>
+        <!-- ==============================================================
+             VALUE BY STAKEHOLDER / DECISION MAKER
+             ============================================================== -->
+        <section class="section section--surface" id="roles" aria-labelledby="roles-title">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">Alineación entre áreas</p>
+                    <h2 id="roles-title" class="section-title">
+                        Valor concreto para cada decisor involucrado en el comedor
+                    </h2>
+                    <p class="section-lead">
+                        Finanzas, Operaciones, Recursos Humanos y Concesionarios trabajan sobre la misma información, cada uno con las métricas y herramientas que necesita.
+                    </p>
                 </div>
 
-                <!-- Bento 2: Real-Time KDS -->
-                <div class="bento-card animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-KDS-02</span>
-                            <span class="bento-spec">Despacho Ágil</span>
-                        </div>
-                        <h3>KDS en Tiempo Real</h3>
-                        <p>Sincronización bidireccional por WebSockets entre la comanda del colaborador y el monitor de preparación de cocina. Despacho coordinado en tiempo real sin tickets de papel.</p>
-                        <div class="bento-tags">
-                            <span>WebSockets en Vivo</span>
-                            <span>Cero Papel en Cocina</span>
-                            <span>Sincronización &lt; 1s</span>
-                        </div>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/kitchen-monitor.png" alt="Despacho en Cocina KDS">
-                    </div>
+                <div class="role-tabs" role="tablist" aria-label="Perfiles de decisión B2B">
+                    <button
+                        type="button"
+                        class="role-tab is-active"
+                        role="tab"
+                        id="role-tab-cfo"
+                        aria-selected="true"
+                        aria-controls="panel-cfo"
+                        data-role-target="panel-cfo"
+                    >Finanzas &amp; Compras</button>
+                    <button
+                        type="button"
+                        class="role-tab"
+                        role="tab"
+                        id="role-tab-ops"
+                        aria-selected="false"
+                        aria-controls="panel-ops"
+                        data-role-target="panel-ops"
+                    >Cocina &amp; Operaciones</button>
+                    <button
+                        type="button"
+                        class="role-tab"
+                        role="tab"
+                        id="role-tab-hr"
+                        aria-selected="false"
+                        aria-controls="panel-hr"
+                        data-role-target="panel-hr"
+                    >RRHH &amp; Bienestar</button>
+                    <button
+                        type="button"
+                        class="role-tab"
+                        role="tab"
+                        id="role-tab-catering"
+                        aria-selected="false"
+                        aria-controls="panel-catering"
+                        data-role-target="panel-catering"
+                    >Concesionarios de Catering</button>
                 </div>
 
-                <!-- Bento 3: FIFO Lot Inventory -->
-                <div class="bento-card animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-INV-03</span>
-                            <span class="bento-spec">Trazabilidad Total</span>
-                        </div>
-                        <h3>Inventario por Lotes &amp; FIFO</h3>
-                        <p>Descuento automatizado de existencias lote a lote con cada ración consumida. Alertas preventivas por fecha de caducidad.</p>
-                        <div class="bento-tags">
-                            <span>Costeo FIFO Exacto</span>
-                            <span>Trazabilidad por Lote</span>
-                            <span>Alertas de Caducidad</span>
-                        </div>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/stock-report.png" alt="Trazabilidad por Lotes e Inventario">
-                    </div>
-                </div>
-
-                <!-- Bento 4: Food Waste Audit -->
-                <div class="bento-card animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-AUD-04</span>
-                            <span class="bento-spec">Sostenibilidad &amp; Costos</span>
-                        </div>
-                        <h3>Auditoría y Registro de Mermas</h3>
-                        <p>Monitoree las causas de desperdicio por lote exacto con impacto monetario cuantificado para auditorías ambientales y financieras.</p>
-                        <div class="bento-tags">
-                            <span>Registro con Motivo</span>
-                            <span>Impacto Monetario</span>
-                            <span>Auditoría HACCP</span>
-                        </div>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/stock.png" alt="Auditoría de Mermas y Desperdicio">
-                    </div>
-                </div>
-
-                <!-- Bento 5: Shifts & Capacity -->
-                <div class="bento-card animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-OPS-05</span>
-                            <span class="bento-spec">Operación Continua</span>
-                        </div>
-                        <h3>Planificación Multi-Turno &amp; Aforos Dinámicos</h3>
-                        <p>Adaptado a plantas fabriles con turnos rotativos. El sistema actualiza automáticamente el menú activo por zona horaria y resetea la producción diaria a las 01:00 AM.</p>
-                        <div class="bento-tags">
-                            <span>Turnos Rotativos</span>
-                            <span>Control de Aforo</span>
-                            <span>Reset Automático</span>
-                        </div>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/shifts.png" alt="Planificación de Turnos y Aforos">
-                    </div>
-                </div>
-
-                <!-- Bento 6: Allergen & Medical Safeguard -->
-                <div class="bento-card animate-on-scroll">
-                    <div class="bento-card-content">
-                        <div class="bento-meta">
-                            <span class="bento-tag">MOD-MED-06</span>
-                            <span class="bento-spec">Seguridad Médica</span>
-                        </div>
-                        <h3>Matriz de Alérgenos</h3>
-                        <p>Protección contra contaminaciones cruzadas y selección no autorizada de platos incompatibles con la salud del comensal.</p>
-                        <div class="bento-tags">
-                            <span>Censo Dietario</span>
-                            <span>Bloqueo Preventivo</span>
-                            <span>Inocuidad Alimentaria</span>
-                        </div>
-                    </div>
-                    <div class="bento-card-image">
-                        <img src="assets/menu-options.png" alt="Opciones de Menú y Control Dietario">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works (3-Step Implementation Lifecycle) -->
-    <section class="how-it-works-section" id="como-funciona">
-        <div class="container">
-            <div class="section-header text-center animate-on-scroll">
-                <span class="section-kicker">Despliegue Ágil</span>
-                <h2 class="section-heading-clean">Implementación sin interrupciones en 3 pasos</h2>
-                <p class="section-subtitle">Diseñado para activarse en su comedor en menos de 48 horas sin fricción para el personal ni la cocina.</p>
-            </div>
-
-            <div class="steps-grid">
-                <!-- Step 1 -->
-                <div class="step-card animate-on-scroll">
-                    <div class="step-num">01</div>
-                    <div class="step-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                    </div>
-                    <h4>Carga de Catálogo e Insumos con IA</h4>
-                    <p>Importe sus materias primas, costos y proveedores. El copiloto de IA asiste en la creación de fichas técnicas estandarizadas y rendimientos térmicos en cuestión de minutos.</p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="step-card animate-on-scroll">
-                    <div class="step-num">02</div>
-                    <div class="step-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                    </div>
-                    <h4>Censo Dietario &amp; Turnos por Sede</h4>
-                    <p>Configure las ventanas horarias de sus sedes y registre las restricciones médicas de sus colaboradores (celiaquía, diabetes, alergias) para blindar el servicio.</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="step-card animate-on-scroll">
-                    <div class="step-num">03</div>
-                    <div class="step-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
-                    </div>
-                    <h4>Operación en Vivo &amp; Analítica BI</h4>
-                    <p>Los colaboradores validan en segundos con su DNI/QR, la cocina despacha mediante pantallas KDS sin papel y la dirección monitorea costos y mermas en tiempo real.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Enterprise ROI & Waste Reduction Calculator (Institutional Financial Tool) -->
-    <section class="roi-section" id="calculadora">
-        <div class="container">
-            <div class="roi-box animate-on-scroll">
-                <div class="roi-header text-center">
-                    <span class="section-kicker">Simulador Financiero</span>
-                    <h2 class="section-heading-clean">Calcule el ahorro anual proyectado para su empresa</h2>
-                    <p class="section-subtitle">Estime el impacto directo de reducir mermas alimentarias y optimizar horas de gestión con TicMeal.</p>
-                </div>
-
-                <div class="roi-grid">
-                    <!-- Calculator Sliders -->
-                    <div class="roi-controls">
-                        <div class="slider-group">
-                            <div class="slider-header">
-                                <label for="calc-diners">Comensales diarios promedio:</label>
-                                <span class="slider-value" id="diners-val">400 personas</span>
+                <div class="role-panels">
+                    <!-- Panel 1: CFO & Purchasing -->
+                    <article class="role-panel is-active" id="panel-cfo" role="tabpanel" aria-labelledby="role-tab-cfo">
+                        <div class="role-panel-grid">
+                            <div class="role-copy">
+                                <span class="mono-label">Dirección Financiera &amp; Compras</span>
+                                <h3>Previsibilidad presupuestaria, costeo FIFO y cierres auditables.</h3>
+                                <p>
+                                    Sustituya las estimaciones de fin de mes por visibilidad continua del costo real por ración, desvíos de inventario y conciliación automática de consumos.
+                                </p>
+                                <ul class="check-list">
+                                    <li><strong>Varianza Real vs. Teórica (AvT):</strong> identifique desvíos entre el consumo esperado por receta y la salida real de stock.</li>
+                                    <li><strong>Auditoría de mermas valorizadas:</strong> registre desperdicios por lote y causa para accionar sobre las pérdidas evitables.</li>
+                                    <li><strong>Conciliación para nómina y facturación:</strong> respalde cada ración servida con tickets validados y reportes exportables en PDF.</li>
+                                </ul>
+                                <a href="#calculadora" class="btn btn-primary">Estimar impacto en presupuesto</a>
                             </div>
-                            <input type="range" id="calc-diners" min="50" max="2500" step="25" value="400" class="roi-slider">
-                            <div class="slider-ticks">
+                            <div class="role-visual">
+                                <figure class="media-card">
+                                    <img
+                                        src="assets/costos.png"
+                                        alt="Reporte financiero y matriz de menús de TicMeal"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                    <figcaption>Seguimiento de tope contractual, costo promedio por ración y matriz de rentabilidad por plato.</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Panel 2: Kitchen & Operations -->
+                    <article class="role-panel" id="panel-ops" role="tabpanel" aria-labelledby="role-tab-ops" hidden>
+                        <div class="role-panel-grid">
+                            <div class="role-copy">
+                                <span class="mono-label">Jefatura de Cocina &amp; Operaciones</span>
+                                <h3>Producción planificada y despacho fluido en horarios pico.</h3>
+                                <p>
+                                    Conozca con anticipación cuántas raciones y de qué opción debe producir en cada turno, y coordine la línea de despacho desde una consola digital en vivo.
+                                </p>
+                                <ul class="check-list">
+                                    <li><strong>Plan de producción exacto:</strong> consolide reservas previas para preparar cantidades precisas y evitar quiebres en el servicio.</li>
+                                    <li><strong>Validación digital en línea:</strong> elimine tickets impresos y agilice la entrega verificando el código o QR en pantalla.</li>
+                                    <li><strong>Recetas y compras centralizadas:</strong> estandarice ingredientes, gramajes y reposiciones de proveedores desde un mismo entorno.</li>
+                                </ul>
+                                <a href="#contact" class="btn btn-primary">Ver flujo de cocina en demo</a>
+                            </div>
+                            <div class="role-visual">
+                                <figure class="media-card">
+                                    <img
+                                        src="assets/kitchen-monitor.png"
+                                        alt="Monitor de despacho de tickets pendientes en TicMeal"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                    <figcaption>Consola de tickets pendientes organizada por turno y horario de retiro.</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Panel 3: HR & Employee Experience -->
+                    <article class="role-panel" id="panel-hr" role="tabpanel" aria-labelledby="role-tab-hr" hidden>
+                        <div class="role-panel-grid">
+                            <div class="role-copy">
+                                <span class="mono-label">Recursos Humanos &amp; Bienestar</span>
+                                <h3>Mejor experiencia en el descanso y respaldo en deducción de nómina.</h3>
+                                <p>
+                                    Simplifique el día a día de sus colaboradores con autogestión móvil y asegure que cada persona con necesidades médicas reciba opciones aptas sin trámites manuales.
+                                </p>
+                                <ul class="check-list">
+                                    <li><strong>Reserva ágil desde el celular:</strong> cada colaborador consulta el menú de su turno y confirma su elección en segundos.</li>
+                                    <li><strong>Protección ante restricciones médicas:</strong> censo dietario integrado para celiaquía, diabetes, hipertensión y alergias alimentarias.</li>
+                                    <li><strong>Reportes de consumo por empleado:</strong> trazabilidad clara para beneficios subsidiados o deducciones en liquidación de haberes.</li>
+                                </ul>
+                                <a href="#contact" class="btn btn-primary">Evaluar para nuestra organización</a>
+                            </div>
+                            <div class="role-visual role-visual--centered">
+                                <div class="phone-showcase-card">
+                                    <img
+                                        src="assets/ticket.png"
+                                        alt="Vista móvil del ticket digital confirmado con QR en TicMeal"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                    <div class="phone-showcase-caption">
+                                        <strong>Ticket digital del colaborador</strong>
+                                        <span>Confirmación de plato, franja horaria, código QR y cancelación previa desde la web móvil.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Panel 4: Catering Contractors -->
+                    <article class="role-panel" id="panel-catering" role="tabpanel" aria-labelledby="role-tab-catering" hidden>
+                        <div class="role-panel-grid">
+                            <div class="role-copy">
+                                <span class="mono-label">Concesionarios &amp; Empresas de Catering</span>
+                                <h3>Operación multi-cliente con trazabilidad transparente y margen protegido.</h3>
+                                <p>
+                                    Administre múltiples contratos corporativos o industriales desde una arquitectura multi-tenant diseñada para aislar datos, estandarizar procesos y respaldar su facturación.
+                                </p>
+                                <ul class="check-list">
+                                    <li><strong>Entorno aislado por cliente y sede:</strong> catálogos, turnos, topes de costo y usuarios independientes bajo una misma plataforma.</li>
+                                    <li><strong>Respaldo objetivo ante el cliente:</strong> entregue reportes PDF con raciones validadas, niveles de aceptación y cumplimiento dietario.</li>
+                                    <li><strong>Control de rentabilidad por contrato:</strong> compare el costo real por ración frente al valor pactado en cada cuenta.</li>
+                                </ul>
+                                <a href="#contact" class="btn btn-primary">Consultar por alianza multi-sede</a>
+                            </div>
+                            <div class="role-visual">
+                                <div class="tenant-architecture-card" aria-label="Esquema de operación multi-cliente para concesionarios">
+                                    <div class="tenant-card-header">
+                                        <span class="mono-label">Consola Multi-Tenant</span>
+                                        <strong>Aislamiento por cuenta corporativa</strong>
+                                    </div>
+                                    <div class="tenant-nodes">
+                                        <div class="tenant-node">
+                                            <div>
+                                                <strong>Planta Industrial A</strong>
+                                                <span>3 turnos 24/7 &middot; Costeo FIFO independiente</span>
+                                            </div>
+                                            <span class="status-pill status-pill--ok">Aislado</span>
+                                        </div>
+                                        <div class="tenant-node">
+                                            <div>
+                                                <strong>Sede Corporativa B</strong>
+                                                <span>Almuerzo subsidiado &middot; Reporte nómina</span>
+                                            </div>
+                                            <span class="status-pill status-pill--ok">Aislado</span>
+                                        </div>
+                                        <div class="tenant-node">
+                                            <div>
+                                                <strong>Centro de Salud C</strong>
+                                                <span>Censo dietario estricto &middot; Auditoría PDF</span>
+                                            </div>
+                                            <span class="status-pill status-pill--ok">Aislado</span>
+                                        </div>
+                                    </div>
+                                    <p class="tenant-footnote">Separación lógica por organización (<code>companyId</code>), reglas de acceso RBAC y reportes individuales por contrato.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TRANSPARENT FINANCIAL IMPACT SIMULATOR
+             ============================================================== -->
+        <section class="section section--tinted" id="calculadora" aria-labelledby="calc-title">
+            <div class="container">
+                <div class="section-header section-header--split">
+                    <div>
+                        <p class="eyebrow">Simulador financiero orientativo</p>
+                        <h2 id="calc-title" class="section-title">
+                            Estime el impacto económico de controlar la merma en su comedor
+                        </h2>
+                    </div>
+                    <p class="section-lead">
+                        Ajuste los parámetros de su operación y elija un escenario de reducción para proyectar el ahorro potencial anual con supuestos completamente transparentes.
+                    </p>
+                </div>
+
+                <div class="calculator-shell reveal">
+                    <div class="calculator-controls">
+                        <div class="control-block">
+                            <div class="control-header">
+                                <label for="calc-diners">Comensales diarios promedio</label>
+                                <output for="calc-diners" class="control-value" id="diners-val">400 personas</output>
+                            </div>
+                            <input type="range" id="calc-diners" min="50" max="2500" step="25" value="400" class="range-input">
+                            <div class="range-scale" aria-hidden="true">
                                 <span>50</span>
-                                <span>1,250</span>
-                                <span>2,500+</span>
+                                <span>1.250</span>
+                                <span>2.500</span>
                             </div>
                         </div>
 
-                        <div class="slider-group">
-                            <div class="slider-header">
-                                <label for="calc-meal-cost">Costo promedio de la vianda / ración:</label>
-                                <span class="slider-value" id="cost-val">$5.50 USD</span>
+                        <div class="control-block">
+                            <div class="control-header">
+                                <label for="calc-meal-cost">Costo promedio por ración (USD)</label>
+                                <output for="calc-meal-cost" class="control-value" id="cost-val">$5,50 USD</output>
                             </div>
-                            <input type="range" id="calc-meal-cost" min="2" max="15" step="0.5" value="5.5" class="roi-slider">
-                            <div class="slider-ticks">
-                                <span>$2.00</span>
-                                <span>$8.50</span>
-                                <span>$15.00+</span>
+                            <input type="range" id="calc-meal-cost" min="2" max="15" step="0.5" value="5.5" class="range-input">
+                            <div class="range-scale" aria-hidden="true">
+                                <span>$2,00</span>
+                                <span>$8,50</span>
+                                <span>$15,00</span>
                             </div>
                         </div>
 
-                        <div class="slider-group">
-                            <div class="slider-header">
-                                <label for="calc-waste">Porcentaje estimado de merma actual:</label>
-                                <span class="slider-value" id="waste-val">18%</span>
+                        <div class="control-block">
+                            <div class="control-header">
+                                <label for="calc-waste">Merma operativa estimada actual</label>
+                                <output for="calc-waste" class="control-value" id="waste-val">18%</output>
                             </div>
-                            <input type="range" id="calc-waste" min="5" max="30" step="1" value="18" class="roi-slider">
-                            <div class="slider-ticks">
+                            <input type="range" id="calc-waste" min="5" max="30" step="1" value="18" class="range-input">
+                            <div class="range-scale" aria-hidden="true">
                                 <span>5%</span>
                                 <span>15%</span>
                                 <span>30%</span>
                             </div>
                         </div>
+
+                        <fieldset class="scenario-fieldset">
+                            <legend class="scenario-legend">Escenario de reducción sobre la merma actual</legend>
+                            <div class="scenario-group" role="group" aria-label="Escenario de optimización">
+                                <button type="button" class="scenario-btn" data-reduction="0.15" aria-pressed="false">
+                                    <strong>Conservador</strong>
+                                    <span>15% menos merma</span>
+                                </button>
+                                <button type="button" class="scenario-btn is-active" data-reduction="0.25" aria-pressed="true">
+                                    <strong>Moderado</strong>
+                                    <span>25% menos merma</span>
+                                </button>
+                                <button type="button" class="scenario-btn" data-reduction="0.35" aria-pressed="false">
+                                    <strong>Objetivo</strong>
+                                    <span>35% menos merma</span>
+                                </button>
+                            </div>
+                        </fieldset>
                     </div>
 
-                    <!-- Calculator Results Output (Executive Summary Card) -->
-                    <div class="roi-results">
-                        <div class="result-hero-card">
-                            <span class="result-lead-label">Ahorro Anual Estimado en Alimentos</span>
-                            <div class="result-big-number" id="calc-savings-display">$39,600 USD</div>
-                            <p class="result-disclaimer">Basado en una reducción proyectada del 40% sobre el desperdicio operativo actual (250 días hábiles de operación).</p>
+                    <div class="calculator-output" aria-live="polite">
+                        <div class="output-primary">
+                            <span class="output-label">Ahorro anual proyectado en insumos</span>
+                            <div class="output-figure" id="calc-savings-display">$24.750 USD</div>
+                            <p class="output-formula" id="calc-formula-note">
+                                Base: 250 días operativos &middot; reducción proyectada del 25% sobre la merma estimada.
+                            </p>
                         </div>
 
-                        <div class="secondary-results-grid">
-                            <div class="secondary-result-item">
-                                <span class="sec-label">Horas Administrativas Ahorradas</span>
-                                <span class="sec-number" id="calc-hours-display">375 hrs / año</span>
-                                <span class="sec-sub">En planificación y auditoría de cocina</span>
+                        <dl class="output-breakdown">
+                            <div class="breakdown-item">
+                                <dt>Presupuesto anual en raciones</dt>
+                                <dd id="calc-budget-display">$550.000 USD</dd>
                             </div>
-                            <div class="secondary-result-item">
-                                <span class="sec-label">Raciones Rescatadas</span>
-                                <span class="sec-number" id="calc-meals-display">7,200 viandas</span>
-                                <span class="sec-sub">Equivalente a comida no desechada</span>
+                            <div class="breakdown-item">
+                                <dt>Costo actual estimado de merma</dt>
+                                <dd id="calc-waste-cost-display">$99.000 USD</dd>
                             </div>
-                        </div>
+                            <div class="breakdown-item">
+                                <dt>Raciones evitadas del descarte</dt>
+                                <dd id="calc-meals-display">4.500 raciones</dd>
+                            </div>
+                            <div class="breakdown-item">
+                                <dt>Tiempo de gestión optimizable</dt>
+                                <dd id="calc-hours-display">260 hrs / año</dd>
+                            </div>
+                        </dl>
 
-                        <button type="button" class="btn-primary btn-block" id="btn-transfer-roi">
-                            <span>Solicitar Diagnóstico con mis Métricas</span>
-                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                        <button type="button" class="btn btn-primary btn-block" id="btn-transfer-roi">
+                            <span>Trasladar esta estimación a mi solicitud de demo</span>
+                            <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
                         </button>
+
+                        <p class="output-disclaimer">
+                            Proyección ilustrativa calculada a partir de sus parámetros (250 días/año). No constituye una garantía contractual; en la demostración validamos el escenario real de su operación.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Enterprise Security & Multi-Tenant Compliance Section (Technical Compliance Sheet) -->
-    <section class="security-section" id="seguridad">
-        <div class="container">
-            <div class="security-box animate-on-scroll">
-                <div class="security-header-wrap text-center">
-                    <span class="section-kicker kicker-light">Auditoría de TI &amp; Calidad</span>
-                    <h2 class="security-title">Arquitectura Multi-Tenant Segura y Cumplimiento Normativo</h2>
-                    <p class="security-subtitle">Diseñado desde la base para satisfacer las demandas más exigentes de auditoría de TI y estándares de inocuidad alimentaria.</p>
+        <!-- ==============================================================
+             IMPLEMENTATION LIFECYCLE + ENTERPRISE SECURITY & TI
+             ============================================================== -->
+        <section class="section section--surface" id="implementacion" aria-labelledby="impl-title">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">Puesta en marcha estructurada</p>
+                    <h2 id="impl-title" class="section-title">
+                        Implementación acompañada sin detener el servicio actual
+                    </h2>
+                    <p class="section-lead">
+                        Un onboarding progresivo en tres etapas para que cocina, administración y comensales adopten la plataforma sin fricción operativa.
+                    </p>
+                </div>
+
+                <ol class="steps-grid">
+                    <li class="step-card reveal">
+                        <span class="step-number">Fase 01</span>
+                        <h3>Carga de catálogo, recetas y costos</h3>
+                        <p>Estructuramos insumos, proveedores, fichas técnicas y topes presupuestarios de su comedor para habilitar el costeo FIFO y la planificación asistida.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <span class="step-number">Fase 02</span>
+                        <h3>Configuración de sedes, turnos y censo</h3>
+                        <p>Definimos ventanas horarias por sede, permisos de usuario por rol y el censo de restricciones médicas y dietarias de los colaboradores.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <span class="step-number">Fase 03</span>
+                        <h3>Operación en vivo y seguimiento BI</h3>
+                        <p>Activamos la autogestión de tickets, la pantalla de despacho en cocina y los reportes periódicos de varianza, mermas y deducción en nómina.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="seguridad" aria-labelledby="seguridad-title">
+            <div class="container">
+                <div class="section-header section-header--split">
+                    <div>
+                        <p class="eyebrow eyebrow--light">Arquitectura &amp; Cumplimiento TI</p>
+                        <h2 id="seguridad-title" class="section-title section-title--light">
+                            Preparado para los requisitos de seguridad de TI y auditoría de calidad
+                        </h2>
+                    </div>
+                    <p class="section-lead section-lead--light">
+                        Construido sobre principios de aislamiento multi-tenant, control estricto de permisos y trazabilidad documental de punta a punta.
+                    </p>
                 </div>
 
                 <div class="security-grid">
-                    <div class="security-card">
-                        <div class="sec-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <article class="security-card reveal">
+                        <div class="security-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
                         </div>
-                        <h4>Aislamiento Lógico de Datos</h4>
-                        <p>Cada organización cuenta con aislamiento total por <code>companyId</code> mediante interceptores y repositorios dedicados. Cero riesgo de mezcla de información entre clientes o sedes.</p>
-                    </div>
+                        <h3>Aislamiento lógico multi-tenant</h3>
+                        <p>Separación estricta de datos por organización (<code>companyId</code>) en la capa de acceso y repositorios, evitando cruces de información entre empresas o contratos.</p>
+                    </article>
 
-                    <div class="security-card">
-                        <div class="sec-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    <article class="security-card reveal">
+                        <div class="security-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
                         </div>
-                        <h4>Control de Acceso RBAC &amp; JWT</h4>
-                        <p>Matriz de permisos estricta para Super Admins, Administradores de Empresa, Jefes de Cocina y Comensales con tokens criptográficos protegidos.</p>
-                    </div>
+                        <h3>Control de acceso RBAC &amp; JWT</h3>
+                        <p>Matriz de permisos diferenciada por perfil (Administrador de Empresa, Cocina/Operaciones y Comensal) con autenticación basada en tokens criptográficos JWT.</p>
+                    </article>
 
-                    <div class="security-card">
-                        <div class="sec-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <article class="security-card reveal">
+                        <div class="security-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
                         </div>
-                        <h4>Trazabilidad Normas HACCP &amp; BPM</h4>
-                        <p>Registro inmutable de movimientos de stock, números de lote de proveedores, fechas de vencimiento y temperaturas de despacho para inspecciones sanitarias.</p>
-                    </div>
+                        <h3>Soporte documental HACCP &amp; BPM</h3>
+                        <p>Registro trazable de lotes de proveedores, vencimientos, movimientos de inventario y motivos de merma para respaldar inspecciones internas y sanitarias.</p>
+                    </article>
 
-                    <div class="security-card">
-                        <div class="sec-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <article class="security-card reveal">
+                        <div class="security-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 2a10 10 0 1 0 10 10"/>
+                                <path d="M12 6v6l4 2"/>
+                                <path d="M22 4 12 14"/>
+                            </svg>
                         </div>
-                        <h4>Alta Disponibilidad 99.9% SLA</h4>
-                        <p>Infraestructura cloud con copias de seguridad continuas, monitoreo activo de rendimiento y cifrado de datos en tránsito con TLS 1.3.</p>
-                    </div>
+                        <h3>Infraestructura cloud y cifrado TLS</h3>
+                        <p>Acceso 100% web y móvil (PWA) sin software local que mantener, tráfico cifrado en tránsito mediante TLS y copias de respaldo automatizadas.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- High-Converting B2B Contact & Demo Booking (Two-Column Layout) -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <div class="contact-card animate-on-scroll">
-                <div class="contact-grid">
-                    <!-- Left: Briefing & Guarantees -->
-                    <div class="contact-briefing">
-                        <span class="section-kicker">Atención Corporativa</span>
-                        <h2 class="contact-heading">Agende una demostración personalizada</h2>
-                        <p class="contact-lead">Conversemos con un especialista en comedores corporativos. En una videollamada de 15 minutos analizaremos los requerimientos de su organización.</p>
+        <!-- ==============================================================
+             B2B FREQUENTLY ASKED QUESTIONS (OBJECTION HANDLING)
+             ============================================================== -->
+        <section class="section section--surface" id="faq" aria-labelledby="faq-title">
+            <div class="container faq-layout">
+                <div class="faq-intro">
+                    <p class="eyebrow">Preguntas frecuentes</p>
+                    <h2 id="faq-title" class="section-title">Respuestas clave antes de agendar una demostración</h2>
+                    <p class="section-lead">
+                        Resolvemos las consultas técnicas y operativas más habituales de equipos de Compras, Operaciones, RRHH y TI.
+                    </p>
+                    <a href="#contact" class="text-link">
+                        <span>¿Tiene un requerimiento específico? Consúltenos</span>
+                        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
 
-                        <div class="contact-checklist">
-                            <div class="contact-check-item">
-                                <div class="check-icon">
-                                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 5 8 13 4 9"></polyline></svg>
-                                </div>
-                                <div>
-                                    <strong>Demostración de 15 minutos</strong>
-                                    <span>Recorrido interactivo por el monitor KDS, panel de costos FIFO y copiloto de IA.</span>
-                                </div>
-                            </div>
-                            <div class="contact-check-item">
-                                <div class="check-icon">
-                                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 5 8 13 4 9"></polyline></svg>
-                                </div>
-                                <div>
-                                    <strong>Diagnóstico de ahorro preliminar</strong>
-                                    <span>Estimación cuantitativa de reducción de mermas según la escala de sus sedes.</span>
-                                </div>
-                            </div>
-                            <div class="contact-check-item">
-                                <div class="check-icon">
-                                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 5 8 13 4 9"></polyline></svg>
-                                </div>
-                                <div>
-                                    <strong>Sin compromiso de contratación</strong>
-                                    <span>Atención consultiva y respuesta garantizada en menos de 24 horas hábiles.</span>
-                                </div>
-                            </div>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>¿Necesitamos comprar hardware especializado para la cocina o el comedor?</summary>
+                        <p>No. TicMeal es una plataforma web y aplicación móvil progresiva (PWA). El monitor de despacho funciona en cualquier tablet, pantalla o PC con navegador en la cocina, y los comensales reservan y presentan su pase QR desde su propio teléfono o mediante validación por código.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Soporta plantas industriales con turnos rotativos o servicio 24/7?</summary>
+                        <p>Sí. Puede configurar múltiples turnos diarios (desayuno, almuerzo, merienda, cena o turno noche) con ventanas horarias independientes, menús específicos por franja y gestión diferenciada por sede.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Cómo se integran los consumos con administración y deducción en nómina?</summary>
+                        <p>Cada ticket validado queda asociado al comensal, fecha, turno y valor correspondiente. Desde el módulo de Reportes e Inteligencia puede consultar la pestaña de Deducción en Nómina y Costos vs. Recaudación, además de exportar reportes en PDF para respaldo administrativo.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Sirve tanto para empresas con comedor propio como para concesionarios de catering?</summary>
+                        <p>Sí. Su arquitectura multi-tenant permite tanto a una empresa gestionar sus propias sedes como a un concesionario administrar múltiples clientes corporativos con catálogos, inventarios, usuarios y reportes completamente aislados.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Cómo gestiona la plataforma a colaboradores con alergias, celiaquía o diabetes?</summary>
+                        <p>Las patologías y restricciones alimentarias se centralizan en el censo dietario. Al planificar menús, el sistema contempla estas condiciones para garantizar opciones aptas en cada turno y alertar cuando el catálogo actual no cubre alguna restricción registrada.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             CONTACT & DEMO BOOKING SECTION
+             ============================================================== -->
+        <section class="section section--tinted" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="contact-shell reveal">
+                    <div class="contact-brief">
+                        <p class="eyebrow">Contacto comercial B2B</p>
+                        <h2 id="contact-title" class="contact-title">Solicite una demostración adaptada a su comedor</h2>
+                        <p class="contact-lead">
+                            En una videollamada consultiva revisamos el volumen de raciones, turnos y desafíos de su operación y le mostramos el producto funcionando en vivo.
+                        </p>
+
+                        <ul class="brief-list">
+                            <li>
+                                <strong>Recorrido en vivo (15–20 min)</strong>
+                                <span>Demostración práctica de despacho, inventario FIFO, planificador IA y reportes de costos.</span>
+                            </li>
+                            <li>
+                                <strong>Análisis de alcance y sedes</strong>
+                                <span>Evaluación según cantidad de comensales, turnos y modalidad (comedor propio o concesionado).</span>
+                            </li>
+                            <li>
+                                <strong>Sin compromiso de contratación</strong>
+                                <span>Atención directa para organizaciones en Argentina y Latinoamérica.</span>
+                            </li>
+                        </ul>
+
+                        <div class="direct-channel">
+                            <span class="direct-channel-label">¿Prefiere escribir directamente?</span>
+                            <a href="mailto:nahuel@ticmeal.com" class="direct-email">nahuel@ticmeal.com</a>
                         </div>
                     </div>
 
-                    <!-- Right: Structured Enterprise Form -->
-                    <div class="contact-form-wrap">
-                        <form action="https://formspree.io/f/xjgbojgz" method="POST" class="contact-form" id="b2b-lead-form">
+                    <div class="contact-form-panel">
+                        <form
+                            action="https://formspree.io/f/xjgbojgz"
+                            method="POST"
+                            class="lead-form"
+                            id="b2b-lead-form"
+                        >
                             <div class="form-row">
-                                <div class="input-group">
-                                    <label for="lead-nombre">Nombre *</label>
-                                    <input type="text" id="lead-nombre" name="nombre" placeholder="Ej. Carlos" required>
+                                <div class="field">
+                                    <label for="lead-nombre">Nombre <span aria-hidden="true">*</span></label>
+                                    <input
+                                        type="text"
+                                        id="lead-nombre"
+                                        name="nombre"
+                                        autocomplete="given-name"
+                                        placeholder="Ej. Carlos"
+                                        required
+                                    >
                                 </div>
-                                <div class="input-group">
-                                    <label for="lead-apellido">Apellido *</label>
-                                    <input type="text" id="lead-apellido" name="apellido" placeholder="Ej. Rodríguez" required>
+                                <div class="field">
+                                    <label for="lead-apellido">Apellido <span aria-hidden="true">*</span></label>
+                                    <input
+                                        type="text"
+                                        id="lead-apellido"
+                                        name="apellido"
+                                        autocomplete="family-name"
+                                        placeholder="Ej. Rodríguez"
+                                        required
+                                    >
                                 </div>
                             </div>
 
                             <div class="form-row">
-                                <div class="input-group">
-                                    <label for="lead-org">Empresa / Institución *</label>
-                                    <input type="text" id="lead-org" name="organizacion" placeholder="Ej. Acindar / Techint / Compass Group" required>
+                                <div class="field">
+                                    <label for="lead-org">Empresa / Institución <span aria-hidden="true">*</span></label>
+                                    <input
+                                        type="text"
+                                        id="lead-org"
+                                        name="organizacion"
+                                        autocomplete="organization"
+                                        placeholder="Ej. Grupo Industrial del Sur S.A."
+                                        required
+                                    >
                                 </div>
-                                <div class="input-group">
-                                    <label for="lead-email">Correo Corporativo *</label>
-                                    <input type="email" id="lead-email" name="email" placeholder="carlos.rodriguez@empresa.com" required>
+                                <div class="field">
+                                    <label for="lead-email">Correo corporativo <span aria-hidden="true">*</span></label>
+                                    <input
+                                        type="email"
+                                        id="lead-email"
+                                        name="email"
+                                        autocomplete="email"
+                                        placeholder="nombre@empresa.com"
+                                        required
+                                    >
                                 </div>
                             </div>
 
                             <div class="form-row">
-                                <div class="input-group">
-                                    <label for="lead-cargo">Su Rol o Departamento *</label>
-                                    <select id="lead-cargo" name="cargo" required class="select-input">
+                                <div class="field">
+                                    <label for="lead-cargo">Área o rol <span aria-hidden="true">*</span></label>
+                                    <select id="lead-cargo" name="cargo" required>
                                         <option value="" disabled selected>Seleccione su área...</option>
                                         <option value="Finanzas / CFO / Compras">Finanzas / CFO / Compras</option>
                                         <option value="Operaciones / Jefe de Cocina">Operaciones / Jefe de Cocina</option>
@@ -883,87 +1098,95 @@
                                         <option value="Otro">Otro departamento</option>
                                     </select>
                                 </div>
-                                <div class="input-group">
-                                    <label for="lead-diners">Comensales Diarios Estimados *</label>
-                                    <select id="lead-diners" name="comensales_diarios" required class="select-input">
-                                        <option value="" disabled selected>Seleccione escala de comedor...</option>
+                                <div class="field">
+                                    <label for="lead-diners">Comensales diarios estimados <span aria-hidden="true">*</span></label>
+                                    <select id="lead-diners" name="comensales_diarios" required>
+                                        <option value="" disabled selected>Seleccione escala...</option>
                                         <option value="Menos de 150 comensales">Menos de 150 comensales</option>
                                         <option value="150 a 500 comensales">150 a 500 comensales</option>
-                                        <option value="500 a 1,500 comensales">500 a 1,500 comensales</option>
-                                        <option value="Más de 1,500 comensales (Multi-Sede)">Más de 1,500 comensales (Multi-Sede)</option>
+                                        <option value="500 a 1,500 comensales">500 a 1.500 comensales</option>
+                                        <option value="Más de 1,500 comensales (Multi-Sede)">Más de 1.500 comensales (Multi-Sede)</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="input-group">
-                                <label for="lead-mensaje">Requerimientos o desafíos principales *</label>
-                                <textarea id="lead-mensaje" name="mensaje" placeholder="Cuéntenos sobre la dinámica de su comedor (ej. plantas 24/7, reducción de filas, integración con nómina, control de mermas)..." rows="4" required></textarea>
+                            <div class="field">
+                                <label for="lead-mensaje">Contexto y objetivos principales <span aria-hidden="true">*</span></label>
+                                <textarea
+                                    id="lead-mensaje"
+                                    name="mensaje"
+                                    rows="4"
+                                    placeholder="Cuéntenos brevemente sobre sus turnos, cantidad de sedes o qué aspecto desea mejorar (mermas, filas, control de costos, deducción en nómina)..."
+                                    required
+                                ></textarea>
                             </div>
 
-                            <button type="submit" class="btn-primary btn-block submit-btn">
-                                <span>Solicitar Demo &amp; Diagnóstico de Ahorro</span>
-                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                            <button type="submit" class="btn btn-primary btn-lg btn-block submit-btn" id="lead-submit-btn">
+                                <span>Solicitar demostración</span>
+                                <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </button>
+
+                            <p class="form-note">Sus datos se utilizan exclusivamente para coordinar la demostración solicitada.</p>
                         </form>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Enterprise Footer -->
-    <footer class="footer">
+    <!-- Corporate Footer -->
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-info">
-                    <div class="footer-brand">
-                        <img src="assets/logo-navbar.png" alt="TicMeal Enterprise" class="footer-logo">
-                        <span class="logo-enterprise-badge">Enterprise</span>
-                    </div>
-                    <p class="footer-desc">La plataforma SaaS integral con Inteligencia Artificial para la gestión inteligente de comedores corporativos e institucionales.</p>
-                    <div class="footer-security-stamp">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        <span>Arquitectura Multi-Tenant Cifrada</span>
-                    </div>
+                <div class="footer-brand-col">
+                    <a href="#hero" class="brand brand--inverse" aria-label="TicMeal Inicio">
+                        <img src="assets/pwa-192x192.png" alt="" class="brand-mark" width="32" height="32">
+                        <span class="brand-wordmark">Tic<span>Meal</span></span>
+                    </a>
+                    <p class="footer-summary">
+                        Plataforma SaaS B2B para la gestión operativa, nutricional y financiera de comedores corporativos e institucionales.
+                    </p>
                 </div>
 
-                <div class="footer-links">
-                    <h4>Plataforma</h4>
+                <div class="footer-col">
+                    <h3>Plataforma</h3>
                     <ul>
-                        <li><a href="#solucion">Solución Global</a></li>
-                        <li><a href="#copiloto-ia">Copiloto IA Gemini</a></li>
-                        <li><a href="#plataforma">Módulos &amp; KDS</a></li>
-                        <li><a href="#calculadora">Calculadora de ROI</a></li>
-                        <li><a href="#seguridad">Seguridad &amp; Compliance</a></li>
+                        <li><a href="#problema">Desafíos que resolvemos</a></li>
+                        <li><a href="#copiloto-ia">Planificador IA</a></li>
+                        <li><a href="#plataforma">Módulos operativos</a></li>
+                        <li><a href="#calculadora">Simulador financiero</a></li>
+                        <li><a href="#seguridad">Arquitectura y Seguridad</a></li>
                     </ul>
                 </div>
 
-                <div class="footer-links">
-                    <h4>Segmentos</h4>
+                <div class="footer-col">
+                    <h3>Soluciones por Área</h3>
                     <ul>
-                        <li><a href="#roles">Plantas Industriales</a></li>
-                        <li><a href="#roles">Parques Corporativos</a></li>
-                        <li><a href="#roles">Empresas de Catering</a></li>
-                        <li><a href="#roles">Salud &amp; Educación</a></li>
+                        <li><a href="#roles" data-open-role="panel-cfo">Finanzas &amp; Compras</a></li>
+                        <li><a href="#roles" data-open-role="panel-ops">Cocina &amp; Operaciones</a></li>
+                        <li><a href="#roles" data-open-role="panel-hr">RRHH &amp; Bienestar</a></li>
+                        <li><a href="#roles" data-open-role="panel-catering">Empresas de Catering</a></li>
+                        <li><a href="#faq">Preguntas frecuentes</a></li>
                     </ul>
                 </div>
 
-                <div class="footer-contact">
-                    <h4>Contacto Directo</h4>
-                    <p class="contact-email"><a href="mailto:nahuel@ticmeal.com">nahuel@ticmeal.com</a></p>
-                    <p class="contact-sub">Atención a clientes y consultoría B2B para Argentina y Latinoamérica.</p>
-                    <div class="footer-cta-link">
-                        <a href="#contact" class="btn-outline">Agendar Llamada</a>
-                    </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <p class="footer-email"><a href="mailto:nahuel@ticmeal.com">nahuel@ticmeal.com</a></p>
+                    <p class="footer-region">Atención comercial B2B para Argentina y Latinoamérica.</p>
+                    <a href="#contact" class="btn btn-outline-light btn-sm">Agendar reunión</a>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 TicMeal Enterprise. Todos los derechos reservados. Soluciones B2B para Comedores Institucionales.</p>
+                <p>&copy; 2026 TicMeal. Todos los derechos reservados.</p>
+                <p>Gestión inteligente de comedores corporativos e institucionales.</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
